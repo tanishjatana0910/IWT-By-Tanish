@@ -1,0 +1,31 @@
+
+/* External CSS */
+
+h2 {
+    color: green;
+    font-size: 26px;
+}
+
+h3 {
+    color: purple;
+    text-decoration: underline;
+}
+
+ul {
+    color: brown;
+    font-size: 18px;
+}
+
+#message {
+    color: darkorange;
+    font-style: italic;
+    text-align: center;
+}
+
+footer {
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    margin-top: 20px;
+}

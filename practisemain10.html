@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chitkara University</title>
+</head>
+<body>
+
+    <!-- ACCESSIBLE NAVIGATION LANDMARK -->
+    <header role="banner">
+        <nav aria-label="Main Portal Navigation">
+            <strong>Chitkara University</strong> | 
+            <a href="#dash">Dashboard</a> | 
+            <a href="#courses">Courses</a> | 
+            <a href="#notices">Notices</a> | 
+            <span aria-label="Logged in user"></span>
+        </nav>
+    </header>
+    <hr aria-hidden="true"> <!-- Hidden from screen readers because it is purely decorative -->
+
+    <!-- MAIN CONTENT LANDMARK -->
+    <main>
+
+        <!-- USER INFO SECTION -->
+        <section id="dash" aria-labelledby="welcome-heading">
+            <h2 id="welcome-heading">Welcome, John!</h2>
+            <p><strong>ID:</strong> #2026-8941 | <strong>Major:</strong> Computer Science Major</p>
+        </section>
+
+        <!-- COURSES SECTION WITH INTEGRATED PROGRESS BARS -->
+        <section id="courses" aria-labelledby="courses-heading">
+            <h3 id="courses-heading">Current Courses</h3>
+            <ul>
+                <li>
+                    <span>CS 301: Data Structures (75% Done)</span>
+                    <progress value="75" max="100" aria-label="CS 301 Progress: 75 percent"></progress>
+                    <a href="/courses/cs301" aria-label="Launch CS 301: Data Structures">Launch</a>
+                </li>
+                <li>
+                    <span>MAT 210: Linear Algebra (40% Done)</span>
+                    <progress value="40" max="100" aria-label="MAT 210 Progress: 40 percent"></progress>
+                    <a href="/courses/mat210" aria-label="Launch MAT 210: Linear Algebra">Launch</a>
+                </li>
+                <li>
+                    <span>CS 350: Software Engineering (90% Done)</span>
+                    <progress value="90" max="100" aria-label="CS 350 Progress: 90 percent"></progress>
+                    <a href="/courses/cs350" aria-label="Launch CS 350: Software Engineering">Launch</a>
+                </li>
+            </ul>
+        </section>
+
+        <!-- QUICK LINKS SYSTEM -->
+            <h3 id="links-heading">Quick Links</h3>
+            <p>
+                <a href="/transcripts">View Transcripts</a> | 
+                <a href="/tuition">Pay Tuition</a> | 
+                <a href="/advisor">Meet Advisor</a>
+            </p>
+        </nav>
+
+        <!-- ALERTS SECTION USING LIVE REGIONS -->
+        <section id="notices" aria-labelledby="alerts-heading">
+            <h3 id="alerts-heading">Alerts</h3>
+            <div role="region" aria-live="polite">
+                <p>
+                    <span role="img" aria-label="Warning">⚠️</span> 
+                    <strong>Tuition Due Oct 20:</strong> Clear your balance to avoid holds.
+                </p>
+                <p>
+                    <span role="img" aria-label="Announcement">📢</span> 
+                    <strong>Library Update:</strong> Main library is now open 24/7 for midterms.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

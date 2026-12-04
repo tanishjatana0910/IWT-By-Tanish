@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Basics Lab 21-22 - Jeet Arora (G-16)</title>
+
+  <link rel="stylesheet" href="11styles.css">
+
+  <style>
+    
+    h2 {
+      color: #1d4e89;
+      border-bottom: 2px solid #1d4e89;
+      padding-bottom: 3px;
+    }
+
+    h3, h4 {
+      color: #333;
+      margin: 0;
+    }
+
+    .selectors code {
+      background: #e1e8f0;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-weight: bold;
+    }
+
+    a[target="_blank"] {
+      color: #b3261e;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline wavy;
+      color: #1d4e89;
+    }
+
+    .intro::first-letter {
+      font-size: 1.8em;
+      font-weight: bold;
+      color: #1d4e89;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>CSS Styling &amp; Selectors</h1>
+    <p class="tagline">Inline, Internal &amp; External CSS | Jeet Arora | Roll No: 2610990455 | Group: G-16</p>
+  </header>
+
+  <main>
+   
+    <section>
+      <h2>1. Three Ways to Apply CSS</h2>
+      <div class="grid">
+        <p class="cell span2 intro">
+          <strong>External &amp; Internal CSS:</strong> The layout grid and print styles come from <code>project lab 21-22.css</code>, while headings, links, and this first-letter drop-cap are styled inside the <code>&lt;style&gt;</code> tag.
+        </p>
+        <p class="cell span2" style="background-color: #fff3cd; color: #664d03; border-left: 5px solid #ffc107;">
+          <strong>Inline CSS:</strong> Styled directly inside the HTML <code>style</code> attribute. Inline rules have the highest priority and override external or internal styles.
+        </p>
+      </div>
+    </section>
+
+   
+    <section class="selectors">
+      <h2>2. CSS Selectors</h2>
+      <div class="grid">
+        <p class="cell"><code>p</code> - Element selector</p>
+        <p class="cell"><code>.intro</code> - Class selector</p>
+        <p class="cell"><code>#special</code> - ID selector</p>
+        <p class="cell"><code>h3, h4</code> - Group selector</p>
+        <p class="cell"><code>.selectors code</code> - Descendant</p>
+        <p class="cell"><code>a[target]</code> - Attribute selector</p>
+        <p class="cell"><code>a:hover</code> - Pseudo-class</p>
+        <p class="cell"><code>::first-letter</code> - Pseudo-element</p>
+        <p class="cell span2" id="special">ID Selector (#special): Overrides normal class styles using purple bold text.</p>
+        <p class="cell span2">Attribute &amp; Pseudo-class: Hover over <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">MDN CSS Docs</a> to see the hover effect.</p>
+      </div>
+    </section>
+
+ 
+    <section>
+      <h2>3. CSS Color Formats</h2>
+      <div class="grid">
+        <div class="cell sw" style="background: crimson;">Named: crimson</div>
+        <div class="cell sw" style="background: #2e7d32;">HEX: #2e7d32</div>
+        <div class="cell sw" style="background: #07c;">Short HEX: #07c</div>
+        <div class="cell sw" style="background: rgb(25, 118, 210);">RGB: rgb(25, 118, 210)</div>
+        <div class="cell sw" style="background: rgba(25, 118, 210, 0.35); color: #111;">RGBA: 35% opacity</div>
+        <div class="cell sw" style="background: hsl(280, 60%, 45%);">HSL: hsl(280, 60%, 45%)</div>
+        <div class="cell sw" style="background: hsla(280, 60%, 45%, 0.3); color: #111;">HSLA: 30% opacity</div>
+        <div class="cell sw" style="background: #fff; color: #1d4e89; border: 2px solid #1d4e89;">Text &amp; Border Color</div>
+      </div>
+    </section>
+
+  
+    <section>
+      <h2>4. CSS Measurement Units</h2>
+      <div class="grid">
+        <div class="cell"><span><code>px</code> - Fixed: 100px</span><div class="track"><div class="bar" style="width: 100px;"></div></div></div>
+        <div class="cell"><span><code>%</code> - Parent width: 65%</span><div class="track"><div class="bar" style="width: 65%;"></div></div></div>
+        <div class="cell"><span><code>em</code> - Element font: 7em</span><div class="track"><div class="bar" style="width: 7em;"></div></div></div>
+        <div class="cell"><span><code>rem</code> - Root font: 7rem</span><div class="track"><div class="bar" style="width: 7rem;"></div></div></div>
+        <div class="cell"><span><code>vw</code> - Viewport: 10vw</span><div class="track"><div class="bar" style="width: 10vw;"></div></div></div>
+        <div class="cell"><span><code>cm</code> - Physical: 3cm</span><div class="track"><div class="bar" style="width: 3cm;"></div></div></div>
+        <div class="cell"><span><code>mm</code> - Physical: 30mm</span><div class="track"><div class="bar" style="width: 30mm;"></div></div></div>
+        <div class="cell"><span><code>pt</code> - Points: 85pt</span><div class="track"><div class="bar" style="width: 85pt;"></div></div></div>
+      </div>
+    </section>
+
+
+    <section>
+      <h2>5. Typography Properties</h2>
+      <div class="grid">
+        <p class="cell serif">font-family: Georgia, serif</p>
+        <p class="cell sans">font-family: Arial, sans-serif</p>
+        <p class="cell mono">font-family: "Courier New", monospace</p>
+        <p class="cell" style="font-size: 12px;">font-size: 12px (small)</p>
+        <p class="cell" style="font-size: 1.25rem;">font-size: 1.25rem</p>
+        <p class="cell" style="font-weight: 700;">font-weight: 700 (bold)</p>
+        <p class="cell" style="font-style: italic;">font-style: italic</p>
+        <p class="cell" style="font-variant: small-caps;">font-variant: small-caps</p>
+        <p class="cell" style="font: italic bold 0.95rem Georgia, serif;">font shorthand: italic bold Georgia</p>
+        <p class="cell span3" style="line-height: 1.8;">
+          <strong>line-height: 1.8</strong> - Adds extra vertical spacing between lines of wrapped text so paragraphs are easier to read.
+        </p>
+      </div>
+    </section>
+
+ 
+    <section>
+      <h2>6. Basic Text Styling</h2>
+      <div class="grid">
+        <p class="cell center">text-align: center</p>
+        <p class="cell right">text-align: right</p>
+        <p class="cell span2 justify">
+          <strong>text-align: justify</strong> - Stretches spacing between words so both the left and right edges line up neatly like a newspaper column.
+        </p>
+        <p class="cell" style="text-transform: uppercase;">text-transform: uppercase</p>
+        <p class="cell" style="text-decoration: underline;">text-decoration: underline</p>
+        <p class="cell" style="text-decoration: line-through;">text-decoration: line-through</p>
+        <p class="cell" style="text-decoration: overline;">text-decoration: overline</p>
+        <p class="cell" style="letter-spacing: 3px;">letter-spacing: 3px</p>
+        <p class="cell" style="word-spacing: 10px;">word-spacing: 10px</p>
+        <p class="cell" style="text-indent: 28px;">text-indent: 28px indents the first line.</p>
+        <p class="cell" style="text-shadow: 1px 1px 3px #888; font-weight: bold;">text-shadow: 1px 1px 3px</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Submitted by Jeet Arora | Roll No: 2610990455 | Group: G-16
+  </footer>
+</body>
+</html>

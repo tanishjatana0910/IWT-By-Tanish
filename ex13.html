@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Cards - CSS Box Model &amp; Box-Sizing (A4)</title>
+  <style>
+    /* =========================================================
+       1. GLOBAL RESET & EXACT A4 PAGE DIMENSIONS (210mm x 297mm)
+       ========================================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: #94a3b8; /* Neutral backdrop when viewing on screen */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #2d3748;
+      font-size: 10.5pt;
+      line-height: 1.4;
+    }
+
+    .page-wrapper {
+      width: 210mm;
+      height: 297mm;
+      display: flex;
+      flex-direction: column;
+      background-color: #dfe6ed;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    @media print {
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        background-color: #dfe6ed;
+        display: block;
+      }
+
+      .page-wrapper {
+        width: 210mm;
+        height: 297mm;
+        box-shadow: none;
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+    }
+
+    /* =========================================================
+       2. HEADER (Background, Padding, Border, Width, Height)
+       ========================================================= */
+    .header {
+      width: 100%;
+      padding: 6mm 8mm;
+      background-color: #2c5282;
+      color: #ffffff;
+      border-bottom: 1mm solid #1a365d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .header h1 {
+      font-size: 16pt;
+    }
+
+    .header span {
+      font-size: 9.5pt;
+      background-color: #1a365d;
+      padding: 1.5mm 3.5mm;
+      border: 0.3mm solid #63b3ed;
+    }
+
+    /* =========================================================
+       3. CARDS CONTAINER
+       ========================================================= */
+    .cards-container {
+      width: 100%;
+      flex: 1;
+      padding: 4mm;
+      background-color: #dfe6ed;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================
+       4. PRODUCT / SERVICE CARD (Box Model Properties)
+       ========================================================= */
+    .service-card {
+      box-sizing: border-box;
+      width: calc(50% - 6mm);
+      height: calc(50% - 6mm);
+      margin: 3mm;
+      padding: 5mm;
+      border: 0.6mm solid #94a3b8;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-featured {
+      background-color: #edf2f7;
+      border-color: #2c5282;
+    }
+
+    .card-green {
+      background-color: #f0fff4;
+      border-color: #48bb78;
+    }
+
+    .card-warm {
+      background-color: #fdf8ed;
+      border-color: #d69e2e;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 2.5mm;
+      border-bottom: 0.3mm solid #cbd5e1;
+    }
+
+    .card-top h2 {
+      font-size: 13pt;
+      color: #2c5282;
+    }
+
+    .price-badge {
+      padding: 1mm 3mm;
+      background-color: #2c5282;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 10pt;
+      border: 0.3mm solid #1a365d;
+    }
+
+    .feature-list {
+      padding-left: 5mm;
+      margin: 2mm 0;
+    }
+
+    .feature-list li {
+      margin-bottom: 1.5mm;
+    }
+
+    .box-spec {
+      padding: 2mm 2.5mm;
+      background-color: #f8fafc;
+      border: 0.3mm dashed #94a3b8;
+      font-size: 8.8pt;
+      color: #4a5568;
+    }
+
+    .card-btn {
+      width: 100%;
+      padding: 2.5mm 4mm;
+      margin-top: 2.5mm;
+      background-color: #2c5282;
+      color: #ffffff;
+      border: 0.3mm solid #1a365d;
+      font-weight: bold;
+      font-size: 10pt;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+    }
+
+    /* =========================================================
+       5. BOX-SIZING PROPERTY COMPARISON
+       ========================================================= */
+    .box-sizing-section {
+      width: 100%;
+      padding: 4.5mm 7mm;
+      background-color: #edf2f7;
+      border-top: 0.6mm solid #94a3b8;
+      flex-shrink: 0;
+    }
+
+    .box-sizing-section h3 {
+      font-size: 10.5pt;
+      color: #2c5282;
+      margin-bottom: 2.5mm;
+    }
+
+    .comparison-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 4mm;
+    }
+
+    .border-box-demo {
+      box-sizing: border-box;
+      width: 48%;
+      padding: 3mm 3.5mm;
+      border: 1mm solid #38a169;
+      background-color: #e6f4ea;
+      color: #22543d;
+      font-size: 9pt;
+    }
+
+    .content-box-demo {
+      box-sizing: content-box;
+      width: 44%;
+      padding: 3mm 3.5mm;
+      border: 1mm solid #d69e2e;
+      background-color: #fefcbf;
+      color: #5f370e;
+      font-size: 9pt;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- HEADER -->
+    <header class="header">
+      <h1>Cloud Services &mdash; CSS Box Model</h1>
+      <span>Hosting &amp; Infrastructure Plans</span>
+    </header>
+
+    <!-- 2x2 PRODUCT / SERVICE CARDS -->
+    <main class="cards-container">
+      <!-- CARD 1 -->
+      <article class="service-card">
+        <div class="card-top">
+          <h2>Starter Hosting</h2>
+          <span class="price-badge">$9 / mo</span>
+        </div>
+        <p>Reliable shared hosting for personal portfolios and static websites.</p>
+        <ul class="feature-list">
+          <li>10 GB SSD Storage</li>
+          <li>Free SSL Certificate</li>
+          <li>Daily Automated Backups</li>
+        </ul>
+        <div>
+          <div class="box-spec">
+            <strong>Box Model:</strong> margin: 3mm | padding: 5mm | border: 0.6mm | box-sizing: border-box
+          </div>
+          <a href="#starter" class="card-btn">Select Starter Plan</a>
+        </div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="service-card card-featured">
+        <div class="card-top">
+          <h2>Cloud VPS Pro</h2>
+          <span class="price-badge">$24 / mo</span>
+        </div>
+        <p>Dedicated virtual CPU and RAM for web apps and APIs.</p>
+        <ul class="feature-list">
+          <li>4 vCPU Cores &amp; 8 GB RAM</li>
+          <li>80 GB NVMe Storage</li>
+          <li>Full Root Linux Access</li>
+        </ul>
+        <div>
+          <div class="box-spec">
+            <strong>Box Model:</strong> margin: 3mm | padding: 5mm | border: 0.6mm | background: #edf2f7
+          </div>
+          <a href="#vps" class="card-btn">Select VPS Plan</a>
+        </div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article class="service-card card-green">
+        <div class="card-top">
+          <h2>Managed Database</h2>
+          <span class="price-badge">$19 / mo</span>
+        </div>
+        <p>High-availability PostgreSQL &amp; MySQL database clusters.</p>
+        <ul class="feature-list">
+          <li>Automated Failover</li>
+          <li>Point-in-Time Recovery</li>
+          <li>24/7 Query Monitoring</li>
+        </ul>
+        <div>
+          <div class="box-spec">
+            <strong>Box Model:</strong> margin: 3mm | padding: 5mm | border: 0.6mm | background: #f0fff4
+          </div>
+          <a href="#db" class="card-btn">Select Database Plan</a>
+        </div>
+      </article>
+
+      <!-- CARD 4 -->
+      <article class="service-card card-warm">
+        <div class="card-top">
+          <h2>Security &amp; CDN</h2>
+          <span class="price-badge">$14 / mo</span>
+        </div>
+        <p>Global content delivery with DDoS protection and firewall rules.</p>
+        <ul class="feature-list">
+          <li>Global Edge Caching</li>
+          <li>Web Application Firewall</li>
+          <li>99.99% Uptime SLA</li>
+        </ul>
+        <div>
+          <div class="box-spec">
+            <strong>Box Model:</strong> margin: 3mm | padding: 5mm | border: 0.6mm | background: #fdf8ed
+          </div>
+          <a href="#security" class="card-btn">Select Security Plan</a>
+        </div>
+      </article>
+    </main>
+
+    <!-- BOX-SIZING PROPERTY COMPARISON -->
+    <section class="box-sizing-section">
+      <h3>CSS <code>box-sizing</code> Property Comparison (Both have padding: 3mm 3.5mm &amp; border: 1mm)</h3>
+      <div class="comparison-row">
+        <div class="border-box-demo">
+          <strong><code>box-sizing: border-box</code></strong><br />
+          Padding and 1mm border stay <em>inside</em> the declared width &amp; height, keeping card alignment exact.
+        </div>
+        <div class="content-box-demo">
+          <strong><code>box-sizing: content-box</code> (Default)</strong><br />
+          Padding and 1mm border are added <em>outside</em> the declared width &amp; height, expanding total box size.
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile - Jeet Arora (G-16)</title>
+
+  <link rel="stylesheet" href="12styles.css">
+
+  <style>
+    /* Internal CSS */
+    h2 {
+      color: #1d4e89;
+      border-bottom: 2px solid #1d4e89;
+      padding-bottom: 4px;
+    }
+
+    h3, h4 {
+      color: #1e293b;
+      margin: 2px 0;
+    }
+
+    .profile-sec code {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-weight: bold;
+    }
+
+    a[target="_blank"] {
+      color: #b3261e;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline wavy;
+    }
+
+    .intro::first-letter {
+      font-size: 1.7em;
+      font-weight: bold;
+      color: #1d4e89;
+    }
+
+    /* Specificity rules */
+    .spec-demo {
+      color: #475569;
+    }
+
+    .spec-class {
+      color: #15803d;
+      font-weight: bold;
+      border-left: 4px solid #15803d;
+    }
+
+    p.spec-combined {
+      color: #0369a1;
+      font-weight: bold;
+      border-left: 4px solid #0369a1;
+    }
+
+    #spec-id {
+      color: #7b1fa2;
+      font-weight: bold;
+      background: #f3e5f5;
+      border-left: 4px solid #7b1fa2;
+    }
+
+    /* Inheritance example */
+    .inherit-parent {
+      color: #1d4e89;
+      font-family: Georgia, "Times New Roman", serif;
+      background: #eef4fb;
+      border-left: 4px solid #1d4e89;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Student Profile - Jeet Arora</h1>
+    <p class="tagline">B.E. Computer Science &amp; Engineering (CSE Core) | Roll No: 2610990455 | Group: G-16</p>
+  </header>
+
+  <main>
+    <!-- 1. Overview & CSS types -->
+    <section class="profile-sec">
+      <h2>1. Student Overview &amp; CSS Inclusion Methods</h2>
+      <div class="grid">
+        <p class="cell span2 intro">
+          Welcome to the student profile of <strong>Jeet Arora</strong> (Roll No: <strong>2610990455</strong>, Group: <strong>G-16</strong>). The main grid layout and print styles are loaded from <code>profile.css</code>, while headings, links, and this drop-cap are styled inside the <code>&lt;style&gt;</code> tag.
+        </p>
+        <p class="cell">
+          <strong>Subjects:</strong> C Programming, Linear Algebra &amp; Calculus, Fundamentals of CS, Web Technologies, Rudiments of AI.
+        </p>
+        <p class="cell" style="background-color: #fff3cd; color: #664d03; border-left: 4px solid #ffc107;">
+          <strong>Inline CSS:</strong> Applied directly inside the <code>style</code> attribute on this box. It gets the highest priority.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Selectors -->
+    <section class="profile-sec">
+      <h2>2. CSS Selectors (Element, Class, ID, Attribute &amp; Combined)</h2>
+      <div class="grid">
+        <p class="cell"><strong>Element (<code>p</code>):</strong> Applies styles to every paragraph tag on the page.</p>
+        <p class="cell highlight-card"><strong>Class (<code>.highlight-card</code>):</strong> Reusable class style applied to selected cards.</p>
+        <p class="cell" id="student-badge"><strong>ID (<code>#student-badge</code>):</strong> Unique ID used for Roll No. 2610990455.</p>
+        <p class="cell"><strong>Attribute (<code>a[target="_blank"]</code>):</strong> Styles <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">MDN CSS Docs</a> on hover.</p>
+        <div class="cell span2">
+          <strong>Group Selector (<code>h3, h4</code>):</strong> Styles multiple headings together:
+          <h3>Course: B.E. CSE Core</h3>
+          <h4>College: Chitkara University, Punjab</h4>
+        </div>
+        <p class="cell span2">
+          <strong>Descendant Selector (<code>.profile-sec code</code>):</strong> Styles only <code>&lt;code&gt;</code> tags inside <code>.profile-sec</code> without changing code tags outside it.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Specificity -->
+    <section class="profile-sec">
+      <h2>3. CSS Specificity Hierarchy</h2>
+      <div class="grid">
+        <p class="cell spec-demo">
+          <strong>1. Element Selector (<code>p</code>):</strong> Lowest priority; gets overridden if a class, ID, or inline style matches.
+        </p>
+        <p class="cell spec-demo spec-class">
+          <strong>2. Class Selector (<code>.spec-class</code>):</strong> Stronger than element selectors; makes the text green.
+        </p>
+        <p class="cell spec-demo spec-class spec-combined">
+          <strong>3. Combined (<code>p.spec-combined</code>):</strong> Element + class beats a single class selector; makes the text blue.
+        </p>
+        <p class="cell spec-demo spec-class" id="spec-id">
+          <strong>4. ID Selector (<code>#spec-id</code>):</strong> Beats all classes and element tags; only inline CSS can override it.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. Inheritance -->
+    <section class="profile-sec">
+      <h2>4. CSS Inheritance (Inherited vs. Non-Inherited)</h2>
+      <div class="grid">
+        <div class="cell span2 inherit-parent">
+          <strong>Parent Container (<code>.inherit-parent</code> - Georgia font, Blue text):</strong>
+          <p class="cell" style="margin-top: 6px;">
+            This child <code>&lt;p&gt;</code> automatically inherits <code>font-family: Georgia</code> and the blue text color from its parent without declaring them again.
+          </p>
+        </div>
+        <div class="cell span2">
+          <strong>Non-Inherited Properties:</strong>
+          <p class="cell" style="margin-top: 6px;">
+            Box model properties like <code>border</code>, <code>padding</code>, <code>margin</code>, and <code>background</code> do not pass down to child tags automatically.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Submitted by Jeet Arora | Roll No: 2610990455 | Group: G-16
+  </footer>
+</body>
+</html>

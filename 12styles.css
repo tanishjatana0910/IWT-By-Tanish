@@ -1,0 +1,183 @@
+*/* EXTERNAL CSS: profile.css */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #1e293b;
+  background-color: #eef2f6;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background: #1d4e89;
+  color: #ffffff;
+  text-align: center;
+  padding: 0.9rem 1rem;
+  border-bottom: 4px solid #143660;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  letter-spacing: 0.5px;
+}
+
+.tagline {
+  margin: 0.25rem 0 0;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: #dbeafe;
+}
+
+main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+section {
+  background: #ffffff;
+  padding: 0.7rem 1rem 0.9rem;
+  margin-bottom: 12px;
+  border: 1px solid #cbd5e1;
+  border-top: 3px solid #1d4e89;
+  border-radius: 6px;
+}
+
+h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.15rem;
+}
+
+/* 4-Column Edge-to-Edge Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  align-items: stretch;
+}
+
+.cell {
+  margin: 0;
+  padding: 8px 10px;
+  background: #f8fafc;
+  border: 1px solid #dce2ea;
+  border-radius: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.span2 { grid-column: span 2; }
+.span3 { grid-column: span 3; }
+
+.highlight-card {
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+}
+
+#student-badge {
+  color: #1d4e89;
+  font-weight: bold;
+  background: #f0f7ff;
+  border-left: 4px solid #1d4e89;
+}
+
+footer {
+  text-align: center;
+  padding: 0.6rem;
+  color: #475569;
+  font-size: 0.85rem;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .span3 { grid-column: span 2; }
+}
+
+@media (max-width: 520px) {
+  .grid { grid-template-columns: 1fr; }
+  .span2, .span3 { grid-column: auto; }
+}
+
+/* PRINT: Fills 1 A4 Landscape page evenly with zero bottom gap */
+@page {
+  size: A4 landscape;
+  margin: 7mm;
+}
+
+@media print {
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  html, body {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    font-size: 9.5pt;
+    line-height: 1.32;
+  }
+
+  header {
+    padding: 7pt 10pt;
+    margin-bottom: 7pt;
+    border-bottom: 2pt solid #143660;
+  }
+
+  header h1 {
+    font-size: 16pt;
+  }
+
+  .tagline {
+    font-size: 9.5pt;
+    margin-top: 2pt;
+  }
+
+  main {
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  section {
+    padding: 6pt 8pt 7pt;
+    margin-bottom: 7pt;
+    border-radius: 3pt;
+    break-inside: avoid;
+  }
+
+  h2 {
+    font-size: 11pt;
+    margin: 0 0 5pt;
+    padding-bottom: 2pt;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 5pt;
+  }
+
+  .span2 { grid-column: span 2 !important; }
+  .span3 { grid-column: span 3 !important; }
+
+  .cell {
+    padding: 5pt 7pt;
+    border-radius: 2pt;
+  }
+
+  footer {
+    padding: 3pt 0 0;
+    margin: 0;
+    font-size: 8.5pt;
+  }
+}

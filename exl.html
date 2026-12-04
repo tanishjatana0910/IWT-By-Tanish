@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hover Zoom,Blink & Rotate Box</title>
+  <style>
+    
+
+    .pulse-box {
+      width: 150px;
+      height: 150px;
+      background-color: #3b82f6;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+    }
+
+    .pulse-box:hover {
+      animation: zoom-blink-rotate 0.8s infinite alternate ease-in-out;
+    }
+
+    @keyframes zoom-blink-rotate {
+      0% {
+        transform: scale(1) rotate(0deg);
+        background-color: #3b82f6; 
+        opacity: 1;
+      }
+      
+      100% {
+        transform: scale(1.15) rotate(15deg);
+        background-color: #ef4444; 
+        opacity: 0.4;
+      }
+    }
+
+   
+  </style>
+</head>
+<body>
+  <div class="pulse-box">Hover Me</div>
+</body>
+</html>

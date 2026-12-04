@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenLeaf Bistro - Full A4 Food Menu</title>
+  <style>
+    /* =========================================================
+       1. RESET & FULL A4 VIEWPORT FLEX CONTAINER (210mm x 297mm)
+       ========================================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto;
+      overflow: hidden;
+      background-color: #dfe6ed;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #2d3748;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      html, body {
+        width: 210mm;
+        height: 297mm;
+      }
+    }
+
+    /* FLEX DIRECTION (column): Stacks header, nav, menu grid, and footer */
+    .page-container {
+      width: 210mm;
+      height: 297mm;
+      display: flex;
+      flex-direction: column;
+      background-color: #dfe6ed;
+    }
+
+    /* =========================================================
+       2. HEADER (Flex Alignment & Spacing)
+       ========================================================= */
+    .menu-header {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 22px;
+      background-color: #2c5282;
+      color: #ffffff;
+      border-bottom: 3px solid #1a365d;
+    }
+
+    .menu-header h1 {
+      font-size: 24px;
+      letter-spacing: 0.4px;
+    }
+
+    .header-subtitle {
+      font-size: 12px;
+      color: #bee3f8;
+      margin-top: 2px;
+    }
+
+    .header-hours {
+      font-size: 12.5px;
+      font-weight: bold;
+      padding: 6px 12px;
+      background-color: #1a365d;
+      border: 1px solid #63b3ed;
+    }
+
+    /* =========================================================
+       3. CATEGORY BAR (Flex Wrapping & Space-Around Alignment)
+       ========================================================= */
+    .category-bar {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background-color: #edf2f7;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .cat-pill {
+      flex: 1;
+      text-align: center;
+      padding: 6px 12px;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #2d3748;
+      font-size: 12.5px;
+      font-weight: bold;
+    }
+
+    .cat-pill.active {
+      background-color: #2c5282;
+      border-color: #2c5282;
+      color: #ffffff;
+    }
+
+    /* =========================================================
+       4. RESPONSIVE MENU GRID (Flex Wrap, Gap, Stretch & Sizing)
+       ========================================================= */
+    .menu-grid {
+      flex: 1;                          /* Fills all remaining vertical A4 space */
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;                  /* Wraps items cleanly across rows */
+      justify-content: space-between;
+      align-content: stretch;           /* Stretches rows to leave zero empty space */
+      gap: 14px;                        /* Uniform spacing between flex items */
+      padding: 16px 20px;
+      background-color: #dfe6ed;
+    }
+
+    /* FLEX SIZING: 2 columns x 3 rows filling the full A4 height */
+    .menu-card {
+      flex: 1 1 calc(50% - 14px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background-color: #ffffff;
+      border: 1px solid #94a3b8;
+    }
+
+    .card-tint-blue {
+      background-color: #f8fafc;
+      border-color: #2c5282;
+    }
+
+    .card-tint-green {
+      background-color: #f0fff4;
+      border-color: #48bb78;
+    }
+
+    .card-tint-warm {
+      background-color: #fdf8ed;
+      border-color: #d69e2e;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .card-top h2 {
+      font-size: 16.5px;
+      color: #2c5282;
+    }
+
+    .price {
+      padding: 3px 9px;
+      background-color: #2c5282;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .dish-desc {
+      color: #4a5568;
+      font-size: 13px;
+      margin: 8px 0;
+    }
+
+    .dish-notes {
+      font-size: 11.5px;
+      color: #4a5568;
+      background-color: rgba(255, 255, 255, 0.75);
+      border-left: 3px solid #2c5282;
+      padding: 6px 8px;
+      margin: 4px 0 8px 0;
+    }
+
+    .dish-meta {
+      font-size: 11.5px;
+      color: #718096;
+      margin-bottom: 8px;
+    }
+
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .diet-tag {
+      font-size: 11.5px;
+      font-weight: bold;
+      padding: 3px 8px;
+      background-color: #edf2f7;
+      border: 1px solid #cbd5e1;
+      color: #2d3748;
+    }
+
+    .add-btn {
+      padding: 5px 12px;
+      background-color: #2c5282;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    /* =========================================================
+       5. FOOTER SPECIALS STRIP (Proportional Flex Sizing)
+       ========================================================= */
+    .combo-footer {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 14px;
+      padding: 14px 20px 18px 20px;
+      background-color: #edf2f7;
+      border-top: 2px solid #94a3b8;
+    }
+
+    /* Larger flex-grow ratio (2) */
+    .combo-info {
+      flex: 2 1 60%;
+      padding: 10px 14px;
+      background-color: #e6f4ea;
+      border: 1px solid #68d391;
+      color: #22543d;
+      font-size: 13px;
+    }
+
+    /* Smaller flex-grow ratio (1) */
+    .service-note {
+      flex: 1 1 35%;
+      padding: 10px 14px;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #2d3748;
+      text-align: center;
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-container">
+
+    <!-- HEADER -->
+    <header class="menu-header">
+      <div>
+        <h1>GreenLeaf Bistro</h1>
+        <p class="header-subtitle">Farm-to-Table Kitchen &bull; 42 Botanical Avenue</p>
+      </div>
+      <span class="header-hours">Open Daily &bull; 8:00 AM &ndash; 10:00 PM</span>
+    </header>
+
+    <!-- CATEGORY NAVIGATION -->
+    <nav class="category-bar">
+      <span class="cat-pill active">All Items</span>
+      <span class="cat-pill">Breakfast</span>
+      <span class="cat-pill">Mains</span>
+      <span class="cat-pill">Bowls</span>
+      <span class="cat-pill">Beverages</span>
+      <span class="cat-pill">Desserts</span>
+    </nav>
+
+    <!-- RESPONSIVE FLEXBOX MENU CARDS (6 Full-Height Cards) -->
+    <main class="menu-grid">
+
+      <!-- ITEM 1 -->
+      <article class="menu-card card-tint-green">
+        <div>
+          <div class="card-top">
+            <h2>Avocado Sourdough Toast</h2>
+            <span class="price">$8.50</span>
+          </div>
+          <p class="dish-desc">Smashed Hass avocado, cherry tomatoes, toasted pumpkin seeds, and cold-pressed olive oil on thick artisan sourdough.</p>
+          <p class="dish-notes"><strong>Ingredients:</strong> Country levain, microgreens, flaky sea salt, fresh lemon zest.</p>
+        </div>
+        <div>
+          <p class="dish-meta">Prep: 8 mins &bull; 410 kcal &bull; Contains Gluten</p>
+          <div class="card-bottom">
+            <span class="diet-tag">Vegetarian</span>
+            <a href="#order-1" class="add-btn">+ Add Item</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ITEM 2 -->
+      <article class="menu-card card-tint-warm">
+        <div>
+          <div class="card-top">
+            <h2>Spiced Paneer Wrap</h2>
+            <span class="price">$9.00</span>
+          </div>
+          <p class="dish-desc">Chargrilled cottage cheese, fresh mint yogurt dressing, pickled red onions, and crisp romaine in warm whole wheat.</p>
+          <p class="dish-notes"><strong>Ingredients:</strong> House paneer, roasted cumin, tamarind glaze, bell peppers.</p>
+        </div>
+        <div>
+          <p class="dish-meta">Prep: 12 mins &bull; 520 kcal &bull; High Protein</p>
+          <div class="card-bottom">
+            <span class="diet-tag">Chef's Special</span>
+            <a href="#order-2" class="add-btn">+ Add Item</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ITEM 3 -->
+      <article class="menu-card card-tint-blue">
+        <div>
+          <div class="card-top">
+            <h2>Margherita Flatbread</h2>
+            <span class="price">$11.50</span>
+          </div>
+          <p class="dish-desc">Stone-baked thin crust topped with crushed San Marzano tomatoes, fresh fior di latte mozzarella, and sweet basil leaves.</p>
+          <p class="dish-notes"><strong>Ingredients:</strong> 48-hr fermented dough, extra virgin olive oil, aged pecorino.</p>
+        </div>
+        <div>
+          <p class="dish-meta">Prep: 15 mins &bull; 640 kcal &bull; Stone-Baked</p>
+          <div class="card-bottom">
+            <span class="diet-tag">Wood-Fired</span>
+            <a href="#order-3" class="add-btn">+ Add Item</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ITEM 4 -->
+      <article class="menu-card card-tint-green">
+        <div>
+          <div class="card-top">
+            <h2>Harvest Quinoa Bowl</h2>
+            <span class="price">$12.00</span>
+          </div>
+          <p class="dish-desc">Tri-color quinoa, roasted sweet potato cubes, baby kale, spiced chickpeas, avocado slices, and lemon-tahini dressing.</p>
