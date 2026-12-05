@@ -1,0 +1,2072 @@
+                        Practical File
+of
+
+Introduction to Web Technologies (26CSE0106)
+
+Batch-2026
+
+Bachelor of Engineering (CSE)
+
+
+   
+
+Submitted By
+Tanish
+Roll No.-2610990785
+Group No.- G16 B
+Sem: 1st, BE (CSE)
+Chitkara University, Punjab, 140401
+IndiaSubmitted To
+Dr. Kamal Dhanda
+Professor, CSE
+Chitkara University, Punjab, 140401
+India
+Department of 
+Computer Science and Engineering,
+Chitkara University School of Engineering and Technology,
+ Chitkara University, Punjab, India
+
+Index
+ExperimentPage No.1Explain Client-Server Architecture and observe HTTP Requests and Responses using Browser Developer Tools.
+2-72Create a basic HTML5 webpage for a personal profile demonstrating the HTML5 document structure, headings, paragraphs, text formatting, comments, and hyperlinks.8-103Build a department webpage using semantic HTML5 elements such as <header>, <nav>, <section>, <article>, <aside>, and <footer>.11-134Develop a course information webpage using ordered and unordered lists, nested lists, tables, hyperlinks, and navigation links.14-165Create a college event webpage incorporating images, audio, and video using appropriate HTML5 elements and attributes.17-196A college wants to collect student information through an online registration portal. Create an HTML5 form using text fields, password fields, radio buttons, checkboxes, dropdown lists, text areas, and buttons.20-227Enhance the student registration form by implementing HTML5 validation using required, pattern, min, max, minlength, maxlength, email, and other appropriate attributes.23-258Prepare an online college course webpage using suitable meta tags, favicon, page title, semantic elements, headings, and basic SEO practices.26-289Create a college/student portal webpage with a well-organized navigation menu, clearly structured content sections, buttons, forms, and feedback messages. Apply basic UI/UX principles to ensure that the interface is intuitive, consistent, and easy to navigate.29-3110Improve the college/student webpage by implementing semantic HTML elements, meaningful labels, alternative text for images, accessible form controls, keyboard-friendly navigation, and appropriate accessibility features to make the webpage usable by a wider range of users.32-3411Create a webpage using inline, internal, and external CSS to demonstrate selectors, colors, units, typography, and basic text styling.12 Build a student profile webpage utilizing element, class, ID, attribute, and combined selectors, while demonstrating CSS specificity and inheritance.13 Design a product or service card layout applying margins, padding, borders, backgrounds, width, height, and the box-sizing property.14Develop a responsive food menu or product catalogue using CSS Flexbox for alignment, spacing, direction, wrapping, and sizing.15 Create a responsive news portal webpage tailored for mobile phones, tablets, and desktops using viewport units, relative units, breakpoints, and media queries.
+Aim: Explain Client-Server Architecture and observe HTTP Requests and Responses using Browser Developer Tools
+What is a Client?
+A client is any device such as a laptop, desktop, tablet, or smartphone that a user operates to reach web applications and online services. It sends requests to a server and depends on the server for resources such as web pages, files, databases, and application data.
+What is a Server?
+A Server is a powerful computer or a software program that listens for requests and supplies services, resources, or data to other computers (called clients) across a network.
+In short:
+                         : Application ? Service                           :  IP ? Address/Route
+                         : Transport ? Delivery                         : Network ? Actual transmission
+
+Figure 1.0
+This is a Figure representing simple  client Server Architecture 
+
+
+-:  Components of Client-Server Architecture
+
+
+These components work together so that a client-server system can communicate, process requests, and deliver services.
+
+* Client: The device or application that raises requests to the server and shows the returned results to the user.
+
+
+
+* Server: The central machine that receives client requests, handles the required processing, and sends back suitable responses.
+
+
+
+* Network: The medium (LAN, WAN, or the Internet) that connects clients and servers and carries data between them reliably.
+
+
+
+
+* Middleware: Software that sits between components and manages common services such as authentication, message passing, and logging.
+
+
+
+* Database: Keeps application data in an organized form and makes sure it stays secure, consistent, and easy to retrieve.
+
+
+
+* User Interface (UI): The front-end part of the application through which the user enters input and views the output.
+
+
+
+* Application Logic: Holds the business rules and processing logic that decide how requests are handled and how data moves between components.
+
+
+
+
+
+
+
+
+ -:  How Client-Server Architecture Works ?
+
+How does your browser know what to show when you type in a URL?
+Or
+How does your YouTube app load your favorite video within seconds?
+It all comes down to how clients and servers talk to each other.
+Let's walk through it step by step:
+
+The Client Initiates a Request: You (the client) do something like clicking a link, submitting a form, or opening an app. That action triggers a request to a server.
+
+
+The Request Travels Over the Network: The request, usually an HTTP message, travels over the internet to the IP address of the server. It is similar to posting a letter to a particular home address.
+
+
+The Server Receives and Processes the Request: The server waits on a particular port for incoming requests. It reads the request, runs the required logic, fetches data from a database if needed, and prepares the response.
+
+The Server Sends Back a Response: After processing is complete, the server returns the result. This could be:
+: A webpage
+: Search results
+: A confirmation message
+: JSON data for a mobile app
+
+
+The Client Displays the Response: The client receives the response and displays it on the screen. Whatever you see in the browser or app is the outcome of this request-response exchange.
+
+ -:  Types of Client-Server Architectures
+
+ 1-Tier Architecture (Monolithic Model)
+
+In 1-tier architecture, everything-the user interface, business logic, and data
+
+
+
+ 2-Tier Architecture
+In a 2-tier architecture, the system is split into two parts:
+The client, which handles the presentation layer (UI)
+The server, which handles both the business logic and data storage
+
+
+ 3-Tier Architecture
+The 3-tier architecture introduces a dedicated Application Layer (also called the business logic layer) between the client and the data server.
+
+
+ N-Tier Architecture
+N-tier architecture builds on the 3-tier model by adding specialized layers for specific responsibilities such as caching, load balancing, authentication, analytics, or API gateways.
+
+
+
+
+Figure 1.1( 2 tier arch.)
+
+This is a two tier Architecture
+
+Figure 1.2 (3 tier arch.)
+This is a 3 tier Architecture
+
+Experiment No. 2
+
+Aim: Create a basic HTML5 webpage for a personal profile demonstrating the HTML5 document structure, headings, paragraphs, text formatting, comments, and hyperlinks.
+Program:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Personal Profile - Tanish</title>
+    <style>
+        html, body { height: 100%; }
+        body { margin: 0; padding: 14px; box-sizing: border-box; font-family: Arial, sans-serif; font-size: 19px; background: #e8f0ea; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+        hr { width: 100%; margin: 0; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>My Personal Profile</h1>
+        <p class="subtitle">
+            <b>First-Year Undergraduate Student</b>
+            <b>B.E. Computer Science & Engineering</b>
+            Web Development Enthusiast
+        </p>
+    </header>
+    <hr>
+    <!-- Top Section: Personal Details + Image -->
+    <div class="top-section">
+        <div>
+            <h2>Personal Information</h2>
+            <div class="info-grid">
+                <div class="info-item"><b>Full Name:</b> Tanish</div>
+                <div class="info-item"><b>Current Location:</b> Punjab, India</div>
+                <div class="info-item"><b>Nationality:</b> Indian</div>
+                <div class="info-item"><b>Languages:</b> English, Hindi, Punjabi</div>
+                <div class="info-item"><b>Father's Details:</b> Mr. Sunil Kumar (Businessman)</div>
+                <div class="info-item"><b>Mother's Details:</b> Mrs. Meena Devi (Homemaker)</div>
+                <div class="info-item"><b>Academic Standing:</b> 1st Year CSE (Semester I)</div>
+                <div class="info-item"><b>Focus Area:</b> Web Design, Networks & Problem Solving</div>
+            </div>
+        </div>
+        <div class="profile-card">
+            <img src="profile.jpg" alt="Tanish Profile Picture">
+        </div>
+    </div>
+    <hr>
+    <!-- Academic Profile & Hobbies -->
+    <div class="two-column-block">
+        <div class="card">
+            <h2>Academic Profile</h2>
+            <p>
+                Currently pursuing a <b>Bachelor of Engineering (B.E.) in Computer Science & Engineering</b>.
+                Building a strong base in programming, discrete reasoning, and the fundamentals of web technologies.
+            </p>
+            <ul>
+                <li><b>Engineering Mathematics:</b> Calculus, matrices, and basic probability.</li>
+                <li><b>Computer Fundamentals:</b> Number systems, logic gates, and computer organization.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2>Hobbies</h2>
+            <p>Activities I enjoy in my free time:</p>
+            <ul>
+                <li><b>Playing Badminton:</b> Playing with friends in the evening to stay active.</li>
+                <li><b>Listening to Music:</b> Enjoy Punjabi and Bollywood playlists while coding.</li>
+                <li><b>Gaming:</b> Strategy and racing games to unwind after classes.</li>
+            </ul>
+        </div>
+    </div>
+    <hr>
+    <!-- Technical Skills Grid (3 Columns) -->
+    <h2>Technical Skills & Tooling</h2>
+    <div class="skills-grid">
+        <div class="skill-box">
+            <b>Programming & Logic</b>
+            C basics (loops, arrays, functions), Flowcharts, Step-by-step Problem Solving.
+        </div>
+        <div class="skill-box">
+            <b>Web Development</b>
+            HTML5 structure, CSS3 styling & Flexbox, Forms, Basic JavaScript.
+        </div>
+        <div class="skill-box">
+            <b>Environments & Tools</b>
+            Windows & Ubuntu, VS Code, Git basics, Chrome DevTools.
+        </div>
+    </div>
+    <hr>
+</body>
+</html>
+Output Screenshot:
+
+
+
+Experiment No. 3
+Aim: Build a department webpage using semantic HTML5 elements such as <header>, <nav>, <section>, <article>, <aside>, and <footer>.
+Program: 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department of Computer Science & Engineering</title>
+    <style>
+        html, body { height: 100%; }
+        body { margin: 0; padding: 14px; box-sizing: border-box; font-family: Arial, sans-serif; font-size: 15px; background: #f6efe0; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+        header, section, nav, footer, aside, article, fieldset, .box, .card { border: 1px solid #7a1f2b; padding: 8px; background: #fff; }}
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <h1>Department of Computer Science & Engineering</h1>
+        <p class="sub-header">Chitkara University School of Engineering, Punjab</p>
+    </header>
+    <!-- Navigation Bar -->
+    <nav>
+        Quick links for this page:
+        <p>
+            <a href="#about">About</a> |
+            <a href="#programs">Programs</a> |
+            <a href="#events">Events</a> |
+            <a href="#notices">Notices</a> |
+            <a href="#contact">Contact</a>
+        </p>
+    </nav>
+    <main>
+        <!-- Section 1: About -->
+        <section id="about">
+            <h2>About the Department</h2>
+            <p>
+                The Department of Computer Science & Engineering runs undergraduate and postgraduate programs
+                with a focus on programming, data structures, networking, web technologies and
+                modern software development practices.
+            </p>
+        </section>
+        <!-- Section 2: Programs -->
+        <section id="programs">
+            <h2>Programs Offered</h2>
+            <p class="center-text">
+                B.E. in Computer Science & Engineering (4 Years) &nbsp;|&nbsp;
+                B.E. in CSE (Data Science) &nbsp;|&nbsp;
+                M.E. in Computer Science & Engineering
+            </p>
+        </section>
+        <!-- Section 3: Events -->
+        <section id="events">
+            <h2>Department News & Events</h2>
+            <!-- Article 1 -->
+            <article>
+                <h3>Code Sprint Challenge 2026</h3>
+                <p><strong>Date:</strong> December 5, 2026</p>
+                <p class="center-text">
+                    A 3-hour team coding contest will be held in Computer Lab 3.
+                    First-year students can register in teams of two.
+                </p>
+            </article>
+            <!-- Article 2 -->
+            <article>
+                <h3>Workshop on Responsive Web Design</h3>
+                <p><strong>Date:</strong> December 14, 2026</p>
+                <p class="center-text">
+                    A hands-on workshop on HTML5, CSS3 and mobile-first layouts
+                    will be conducted in the seminar hall.
+                </p>
+            </article>
+        </section>
+    </main>
+    <!-- Aside: Notice Board -->
+    <aside id="notices">
+        <h3>Notice Board</h3>
+        <p class="center-text">Lab records for Introduction to Web Technologies must be submitted before the end-semester practical. Practical schedule will be shared by the lab coordinators.</p>
+        <p class="center-text">Registration for the Code Sprint Challenge closes on Monday, 5:00 PM.</p>
+    </aside>
+    <!-- Footer: Contact & Copyright -->
+    <footer id="contact">
+        <h3>Contact Us</h3>
+        <p class="center-text">Department of Computer Science & Engineering</p>
+        <p class="center-text">Chitkara University, Chandigarh-Patiala National Highway (NH-64), Punjab</p>
+        <p class="center-text">Email: cse@chitkara.edu.in</p>
+        <p class="right-text">&copy; 2026 Department of CSE. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+Output Screenshot:
+
+
+
+
+
+Experiment No. 4
+Aim: Develop a course information webpage using ordered and unordered lists, nested lists, tables, hyperlinks, and navigation links
+Program: 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Course Information: Web Technologies</title>
+    <style>
+        html, body { height: 100%; }
+        body { margin: 0; padding: 14px; box-sizing: border-box; font-family: Arial, sans-serif; font-size: 16px; background: #f3f0fa; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+        header, section, nav, footer, aside, article, .card { border: 1px solid #4a2fa0; padding: 8px; background: #fff; }
+        a { color: #4a2fa0; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Introduction to Web Technologies - Course Sheet by Tanish</h1>
+    </header>
+    <nav>
+        <a href="#overview">Overview</a>
+        <a href="#prerequisites">Prerequisites</a>
+        <a href="#syllabus">Syllabus</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#grading">Grading</a>
+        <a href="#links">Resources</a>
+    </nav>
+    <div class="container">
+        <!-- Left Column -->
+        <div>
+            <div class="box" id="overview">
+                <h2>Course Overview</h2>
+                <p>Basics of how the web works and how to build static and interactive pages using HTML5, CSS3 and JavaScript.</p>
+                <ul>
+                    <li>How browsers, servers and HTTP communicate</li>
+                    <li>Structure of an HTML5 document</li>
+                    <li>Styling pages with CSS selectors and layouts</li>
+                    <li>Forms, validation and accessibility basics</li>
+                </ul>
+            </div>
+            <div class="box" id="prerequisites">
+                <h2>Prerequisites</h2>
+                <ol>
+                    <li>Basic computer and internet knowledge</li>
+                    <li>Logical thinking and simple programming concepts</li>
+                    <li>A text editor (VS Code) and a modern browser</li>
+                </ol>
+            </div>
+            <div class="box links" id="links">
+                <h2>Useful Resources</h2>
+                <a href="https://developer.mozilla.org" target="_blank">MDN Web Docs - developer.mozilla.org</a>
+                <a href="https://www.w3schools.com" target="_blank">W3Schools - w3schools.com</a>
+                <a href="https://web.dev" target="_blank">web.dev - web.dev/learn</a>
+                <a href="https://www.w3.org" target="_blank">W3C Standards - w3.org</a>
+            </div>
+        </div>
+        <!-- Right Column -->
+        <div>
+            <div class="box" id="syllabus">
+                <h2>Syllabus</h2>
+                <ul>
+                    <li>Unit 1: Internet & Web Basics
+                        <ul><li>Client-server model, HTTP, DNS, URLs</li><li>Browser developer tools</li></ul>
+                    </li>
+                    <li>Unit 2: HTML5
+                        <ul><li>Semantic elements, lists, tables</li><li>Media, forms and validation</li></ul>
+                    </li>
+                    <li>Unit 3: CSS3
+                        <ul><li>Box model, Flexbox and Grid</li><li>Responsive design with media queries</li></ul>
+                    </li>
+                    <li>Unit 4: JavaScript Basics
+                        <ul><li>Variables, functions, events</li><li>DOM manipulation</li></ul>
+                    </li>
+                </ul>
+            </div>
+            <div class="box" id="schedule">
+                <h2>Weekly Schedule</h2>
+                <table>
+                    <tr><th>Type</th><th>Day</th><th>Time</th><th>Room</th></tr>
+                    <tr><td>Lecture</td><td>Mon / Thu</td><td>9:00 - 10:00</td><td>Room 305</td></tr>
+                    <tr><td>Practical</td><td>Wednesday</td><td>2:00 - 4:00</td><td>Lab 4</td></tr>
+                    <tr><td>Tutorial</td><td>Friday</td><td>11:00 - 12:00</td><td>Hall B</td></tr>
+                </table>
+            </div>
+            <div class="box" id="grading">
+                <h2>Assessment</h2>
+                <table>
+                    <tr><th>Component</th><th>Format</th><th>Weight</th></tr>
+                    <tr><td>Lab Practicals</td><td>Weekly lab files</td><td>30%</td></tr>
+                    <tr><td>Mid-Term</td><td>Written test</td><td>30%</td></tr>
+                    <tr><td>End-Term</td><td>Theory + Practical</td><td>40%</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <footer>Department of Computer Science & Engineering | Course sheet prepared by Tanish</footer>
+</body>
+</html>
+Output Screenshot:
+
+
+
+
+Experiment No. 5
+Aim: Create a college event webpage incorporating images, audio, and video using appropriate HTML5 elements and attributes.
+
+Program: 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>CODEFEST 2026 - Annual Tech Fest</title>
+    <style>
+        html, body { height: 100%; }
+        body { margin: 0; padding: 14px; box-sizing: border-box; font-family: Arial, sans-serif; font-size: 16px; background: #fff3ea; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CODEFEST 2026: Tech Night by Tanish</h1>
+        <p>Department of Computer Science &amp; Engineering</p>
+        <p><strong>Date:</strong> 10th - 11th December 2026 &nbsp;|&nbsp; <strong>Venue:</strong> University Auditorium &amp; Computer Labs</p>
+    </header>
+    <section>
+        <h2>Event Overview</h2>
+        <p>A two-day technical festival where students showcase skills in programming, web design and quick problem solving, with prizes and certificates for winners.</p>
+        <div class="stats-row">
+            <div class="stat-badge"><strong>&#8377;40,000+</strong><span>Prize Pool</span></div>
+            <div class="stat-badge"><strong>4 Events</strong><span>Competitions</span></div>
+            <div class="stat-badge"><strong>Certificates</strong><span>For Participants</span></div>
+        </div>
+    </section>
+    <section>
+        <h3>Key Events</h3>
+        <ul>
+            <li><strong>Code Relay:</strong> Team-based C/C++ debugging rounds.</li>
+            <li><strong>Web Makeover:</strong> Redesign a given page in 2 hours.</li>
+            <li><strong>Tech Quiz:</strong> Questions on networks, hardware and the internet.</li>
+        </ul>
+    </section>
+    <section>
+        <h2>Image</h2>
+        <img src="stage.jpg" alt="Tech Fest Stage">
+    </section>
+    <section>
+        <h3>Festival Theme Track (Audio)</h3>
+        <audio controls>
+            <source src="theme.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </section>
+    <section>
+        <h2>Video</h2>
+        <video controls poster="stage.jpg">
+            <source src="teaser.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </section>
+    <footer>
+        <p>Contact: <strong>codefest@chitkara.edu.in</strong> &nbsp;|&nbsp; Helpline: <strong>+91 98765 00000</strong></p>
+    </footer>
+</body>
+</html>
+Output Screenshot:
+
+
+
+
+Experiment No. 6
+Aim: A college wants to collect student information through an online registration portal. Create an HTML5 form using text fields, password fields, radio buttons, checkboxes, dropdown lists, text areas, and buttons.
+Program: 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Student Registration Portal</title>
+<style>
+        html, body { height: 100%; }
+        body { margin: 0; padding: 14px; box-sizing: border-box; font-family: Arial, sans-serif; font-size: 18px; background: #edf6f3; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+        
+: 1; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Student Registration &amp; Admission Portal</h1>
+    <p>Academic Year 2026&ndash;2027 &bull; Official Form</p>
+</header>
+<main>
+<form action="#" method="post">
+    <!-- 1. Personal Details -->
+    <fieldset id="personal-info">
+        <legend>Personal &amp; Contact Details</legend>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="first-name">First Name *</label>
+                <input type="text" id="first-name" name="first-name" required placeholder="e.g. Tanish">
+            </div>
+            <div class="form-group">
+                <label for="last-name">Last Name *</label>
+                <input type="text" id="last-name" name="last-name" required placeholder="Last name">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="dob">Date of Birth *</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+            <div class="form-group">
+                <label>Gender *</label>
+                <div class="option-group">
+                    <label><input type="radio" name="gender" value="male" required> Male</label>
+                    <label><input type="radio" name="gender" value="female"> Female</label>
+                    <label><input type="radio" name="gender" value="other"> Other</label>
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required placeholder="student@college.edu">
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" required placeholder="9876543210">
+            </div>
+        </div>
+    </fieldset>
+    <!-- 2. Academic Details -->
+    <fieldset id="academic-info">
+        <legend>Academic Information</legend>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="degree">Degree Program *</label>
+                <select id="degree" name="degree" required>
+                    <option value="">-- Select --</option>
+                    <option selected>B.E. (CSE)</option>
+                    <option>B.E. (ECE)</option>
+                    <option>B.Tech (IT)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="batch">Batch *</label>
+                <select id="batch" name="batch" required>
+                    <option>2026 - 2030</option>
+                    <option>2025 - 2029</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="rollno">Application / Roll Number *</label>
+            <input type="text" id="rollno" name="rollno" required placeholder="e.g. 2610990001">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Residence *</label>
+                <div class="option-group">
+                    <label><input type="radio" name="res" required checked> Hosteller</label>
+                    <label><input type="radio" name="res"> Day Scholar</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Interests</label>
+                <div class="option-group">
+                    <label><input type="checkbox" checked> Coding</label>
+                    <label><input type="checkbox"> Sports</label>
+                    <label><input type="checkbox"> Music</label>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+    <!-- 3. Address, Password, Submit -->
+    <fieldset id="security">
+        <legend>Address &amp; Credentials</legend>
+        <div class="form-group">
+            <label for="address">Permanent Address *</label>
+            <textarea id="address" name="address" rows="2" required placeholder="House No., Street, City, State, PIN"></textarea>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="password">Create Password *</label>
+                <input type="password" id="password" name="password" required placeholder="Enter password">
+            </div>
+            <div class="form-group">
+                <label for="cpassword">Confirm Password *</label>
+                <input type="password" id="cpassword" name="cpassword" required placeholder="Re-enter password">
+            </div>
+        </div>
+        <div>
+            <input type="checkbox" id="declaration" name="declaration" required>
+            <label for="declaration">I certify that all details submitted above are true and complete.</label>
+        </div>
+        <div class="button-group">
+            <input type="submit" value="Submit Registration">
+            <button type="button">Save Draft</button>
+            <input type="reset" value="Reset" class="btn-reset">
+        </div>
+    </fieldset>
+</form>
+</main>
+<footer>
+    <p>Admissions Office: <strong>admissions@college.edu</strong> &bull; Helpline: <strong>+91 (01762) 507000</strong> &bull; &copy; 2026 Admissions Bureau</p>
+</footer>
+</body>
+</html>
+Output Screenshot:
+
+
+
+
+
+Experiment No. 7
+Aim: Enhance the student registration form by implementing HTML5 validation using required, pattern, min, max, minlength, maxlength, email, and other appropriate attributes.
+Program: 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Student Registration Portal - HTML5 Validation</title>
+<style>
+        html, body { height: 100%; }
+        body { margin: 0; padding: 14px; box-sizing: border-box; font-family: Arial, sans-serif; font-size: 18px; background: #edf6f3; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+        header, section, nav, footer, aside, article, fieldset, .box, .card { border: 1px solid #0f6b57; padding: 8px; background: #fff; }
+</head>
+<body>
+<header>
+    <h1>Student Registration &amp; Admission Portal</h1>
+    <p>Academic Year 2026&ndash;2027 &bull; Validated Form</p>
+</header>
+<main>
+<form action="#" method="post">
+    <!-- 1. Personal Details -->
+    <fieldset id="personal-info">
+        <legend>Personal &amp; Contact Details</legend>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="first-name">First Name * <span class="hint">(letters only, 2-30)</span></label>
+                <input type="text" id="first-name" name="first-name" required minlength="2" maxlength="30" pattern="[A-Za-z\s]{2,30}" title="Letters and spaces only, minimum 2 characters" placeholder="e.g. Tanish">
+            </div>
+            <div class="form-group">
+                <label for="last-name">Last Name *</label>
+                <input type="text" id="last-name" name="last-name" required minlength="1" maxlength="30" pattern="[A-Za-z\s]{1,30}" title="Letters and spaces only" placeholder="Last name">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="dob">Date of Birth *</label>
+                <input type="date" id="dob" name="dob" required min="2005-01-01" max="2010-12-31">
+            </div>
+            <div class="form-group">
+                <label>Gender *</label>
+                <div class="option-group">
+                    <label><input type="radio" name="gender" value="male" required> Male</label>
+                    <label><input type="radio" name="gender" value="female"> Female</label>
+                    <label><input type="radio" name="gender" value="other"> Other</label>
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required placeholder="student@college.edu">
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number * <span class="hint">(10 digits)</span></label>
+                <input type="tel" id="phone" name="phone" required pattern="[6-9][0-9]{9}" maxlength="10" title="Enter a valid 10-digit mobile number" placeholder="9876543210">
+            </div>
+        </div>
+    </fieldset>
+    <!-- 2. Academic Details -->
+    <fieldset id="academic-info">
+        <legend>Academic Information</legend>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="degree">Degree Program *</label>
+                <select id="degree" name="degree" required>
+                    <option value="">-- Select --</option>
+                    <option selected>B.E. (CSE)</option>
+                    <option>B.E. (ECE)</option>
+                    <option>B.Tech (IT)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="batch">Batch *</label>
+                <select id="batch" name="batch" required>
+                    <option>2026 - 2030</option>
+                    <option>2025 - 2029</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="rollno">Application / Roll Number * <span class="hint">(8-12 letters or digits)</span></label>
+            <input type="text" id="rollno" name="rollno" required pattern="[A-Za-z0-9]{8,12}" minlength="8" maxlength="12" title="8 to 12 letters or digits, no spaces" placeholder="e.g. 2610990001">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Residence *</label>
+                <div class="option-group">
+                    <label><input type="radio" name="res" required checked> Hosteller</label>
+                    <label><input type="radio" name="res"> Day Scholar</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Interests</label>
+                <div class="option-group">
+                    <label><input type="checkbox" checked> Coding</label>
+                    <label><input type="checkbox"> Sports</label>
+                    <label><input type="checkbox"> Music</label>
+                </div>
+            </div>
+        </div>
+    </fieldset>
+    <!-- 3. Address, Password, Submit -->
+    <fieldset id="security">
+        <legend>Address &amp; Credentials</legend>
+        <div class="form-group">
+            <label for="address">Permanent Address * <span class="hint">(10-200 characters)</span></label>
+            <textarea id="address" name="address" rows="2" required minlength="10" maxlength="200" placeholder="House No., Street, City, State, PIN"></textarea>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="password">Create Password * <span class="hint">(8+ chars, 1 uppercase, 1 digit)</span></label>
+                <input type="password" id="password" name="password" required minlength="8" maxlength="32" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,32}" title="At least 8 characters with uppercase, lowercase and a digit" placeholder="Enter password">
+            </div>
+            <div class="form-group">
+                <label for="cpassword">Confirm Password *</label>
+                <input type="password" id="cpassword" name="cpassword" required minlength="8" maxlength="32" placeholder="Re-enter password">
+            </div>
+        </div>
+        <div>
+            <input type="checkbox" id="declaration" name="declaration" required>
+            <label for="declaration">I certify that all details submitted above are true and complete.</label>
+        </div>
+        <div class="button-group">
+            <input type="submit" value="Validate &amp; Submit">
+            <button type="button">Save Draft</button>
+            <input type="reset" value="Reset" class="btn-reset">
+        </div>
+    </fieldset>
+</form>
+</main>
+<footer>
+    <p>Admissions Office: <strong>admissions@college.edu</strong> &bull; Helpline: <strong>+91 (01762) 507000</strong> &bull; &copy; 2026 Admissions Bureau</p>
+</footer>
+</body>
+</html>
+Output Screenshot:
+
+
+ 
+
+Experiment No. 8
+Aim: Prepare an online college course webpage using suitable meta tags, favicon, page title, semantic elements, headings, and basic SEO practices.
+Program: 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Horizon Institute of Technology offers B.E., BCA and MCA courses with placement support, labs and scholarships.">
+    <meta name="keywords" content="engineering college, BCA, MCA, B.E. CSE, placements, scholarships">
+    <meta name="author" content="Tanish">
+    <meta name="robots" content="index, follow">
+    <title>Horizon Institute of Technology - Online Courses</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%230b6e4f'/><text x='3' y='12' font-size='11' fill='white'>H</text></svg>">
+    <style>
+        html, body { height: 100%; }
+        body { margin: 0; padding: 14px; box-sizing: border-box; font-family: Arial, sans-serif; font-size: 17px; background: #f1f9f5; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+        header, section, nav, footer, aside { border: 1px solid #0b6e4f; padding: 8px; background: #fff; }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Horizon Institute of Technology</h1>
+        <p>Learn Today, Lead Tomorrow</p>
+        <nav>
+            <a href="#home">Home</a> | <a href="#programs">Programs</a> | <a href="#faculty">Faculty</a> |
+            <a href="#placements">Placements</a> | <a href="#admission">Admission</a>
+        </nav>
+    </header>
+    <main id="home">
+        <section id="about">
+            <h2>Welcome</h2>
+            <p>Horizon Institute of Technology is a modern engineering institute offering industry-focused programs, well-equipped labs and mentoring from experienced faculty.</p>
+            <p class="highlight">Affiliated &amp; Approved: AICTE | NAAC | UGC</p>
+        </section>
+        <section id="faculty">
+            <h2>Our Faculty</h2>
+            <table>
+                <tr><th>Name</th><th>Qualification</th><th>Department</th><th>Exp.</th></tr>
+                <tr><td>Dr. Anil Sharma</td><td>Ph.D.</td><td>Computer Science</td><td>15 Yrs</td></tr>
+                <tr><td>Prof. Neha Verma</td><td>M.Tech</td><td>Information Tech.</td><td>10 Yrs</td></tr>
+                <tr><td>Dr. Rohit Mehta</td><td>Ph.D.</td><td>Mathematics</td><td>12 Yrs</td></tr>
+            </table>
+        </section>
+        <section id="programs">
+            <h2>Degree Programs</h2>
+            <table>
+                <tr><th>Program</th><th>Duration</th><th>Eligibility</th></tr>
+                <tr><td>B.E. (CSE)</td><td>4 Years</td><td>10+2 with PCM</td></tr>
+                <tr><td>BCA</td><td>3 Years</td><td>10+2 any stream</td></tr>
+                <tr><td>MCA</td><td>2 Years</td><td>Graduation with Maths</td></tr>
+            </table>
+        </section>
+        <section id="placements">
+            <h2>Placements</h2>
+            <ul>
+                <li>Highest Package: 18 LPA</li>
+                <li>Average Package: 6.5 LPA</li>
+                <li>200+ recruiting companies</li>
+            </ul>
+            <p class="highlight">Top recruiters: TCS, Infosys, Wipro, Accenture</p>
+        </section>
+        <section id="admission">
+            <h2>Admission Process</h2>
+            <ol>
+                <li>Fill the online application form.</li>
+                <li>Upload academic documents.</li>
+                <li>Appear for the entrance test or submit scores.</li>
+                <li>Pay the fee and confirm your seat.</li>
+            </ol>
+        </section>
+        <section id="contact">
+            <h2>Contact / Helpdesk</h2>
+            <p>Email: info@horizon.edu</p>
+            <p>Phone: +91 98765 00000</p>
+            <p class="highlight">Scholarship: up to 50% fee waiver on merit.</p>
+        </section>
+    </main>
+    <footer>&copy; 2026 Horizon Institute of Technology | Page designed by Tanish</footer>
+</body>
+</html>
+Output Screenshot:
+
+
+
+ 
+
+Experiment No. 9
+Aim: Create a college/student portal webpage with a well-organized navigation menu, clearly structured content sections, buttons, forms, and feedback messages. Apply basic UI/UX principles to ensure that the interface is intuitive, consistent, and easy to navigate.
+Program: 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal</title>
+    <style>
+        html, body { height: 100%; }
+        body { margin: 0; padding: 14px; box-sizing: border-box; font-family: Arial, sans-serif; font-size: 16px; background: #f6f1ea; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+        header, section, nav, footer, aside, article, fieldset, .box, .card { border: 1px solid #8a3b12; padding: 8px; background: #fff; }
+        h1, h2, h3, legend { color: #8a3b12; margin: 0 0 6px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>Student Portal</h1>
+        <div>
+            <a href="#home">Home</a><a href="#courses">My Courses</a><a href="#notices">Notices</a><a href="#help">Support</a><a href="#grades">Grades</a>
+        </div>
+    </nav>
+    <div class="grid">
+        <div>
+            <section class="card" id="home">
+                <h2>Welcome, Tanish</h2>
+                <p>View your courses, read notices, request support and check results from one place.</p>
+            </section>
+            <section class="card" id="courses">
+                <h2>My Courses</h2>
+                <table>
+                    <tr><th>Code</th><th>Course</th><th>Instructor</th><th>Timing</th><th>Status</th></tr>
+                    <tr><td>CS101</td><td>Programming in C</td><td>Dr. Anil Sharma</td><td>Mon/Wed 9:00</td><td>Active</td></tr>
+                    <tr><td>WT102</td><td>Web Technologies</td><td>Dr. Kamal Dhanda</td><td>Tue/Thu 10:00</td><td>Active</td></tr>
+                    <tr><td>MA103</td><td>Engineering Maths</td><td>Prof. Neha Verma</td><td>Mon/Fri 11:00</td><td>Active</td></tr>
+                    <tr><td>PH104</td><td>Applied Physics</td><td>Dr. Rohit Mehta</td><td>Wed/Fri 2:00</td><td>Active</td></tr>
+                </table>
+            </section>
+            <section class="card" id="help">
+                <h2>Request Support</h2>
+                <label for="sname">Full Name:</label>
+                <input type="text" id="sname" placeholder="Enter your name">
+                <label for="stype">Support Type:</label>
+                <select id="stype"><option>-- Select --</option><option>Academic</option><option>Hostel</option><option>Fees</option></select>
+                <label for="smsg">Message:</label>
+                <textarea id="smsg" rows="2" placeholder="Describe your request"></textarea>
+                <button class="btn" type="button" onclick="document.getElementById('fb').style.display='block'">Submit Request</button>
+                <button class="btn secondary" type="reset">Clear</button>
+                <div class="success" id="fb">Thank you! Your request has been submitted successfully.</div>
+            </section>
+        </div>
+        <div>
+            <section class="card" id="notices">
+                <h2>Announcements</h2>
+                <div class="notice"><strong>Mid-Term Schedule Released</strong><br><small>Nov 20, 2026</small><br>Check the datesheet on the exams page.</div>
+                <div class="notice"><strong>Library Timings Extended</strong><br><small>Nov 18, 2026</small><br>Open until 10 PM during exam weeks.</div>
+                <div class="notice"><strong>Hackathon Registration</strong><br><small>Nov 15, 2026</small><br>Last date to register is Dec 1.</div>
+            </section>
+            <section class="card" id="grades">
+                <h2>Check Grades</h2>
+                <label for="sid">Student ID:</label>
+                <input type="text" id="sid" placeholder="ID Number">
+                <label for="sem">Semester:</label>
+                <select id="sem"><option>Semester 1</option><option>Semester 2</option></select>
+                <button class="btn" type="button">View Grades</button>
+            </section>
+            <section class="card">
+                <h2>Contact</h2>
+                <p>Academic Office: academic@college.edu</p>
+                <p>IT Help Desk: (555) 123-4580</p>
+            </section>
+        </div>
+    </div>
+    <footer>&copy; 2026 College Student Portal. All rights reserved.</footer>
+</body>
+</html>
+Output Screenshot:
+
+
+
+
+Experiment No. 10
+Aim: Improve the college/student webpage by implementing semantic HTML elements, meaningful labels, alternative text for images, accessible form controls, keyboard-friendly navigation, and appropriate accessibility features to make the webpage usable by a wider range of users.
+Program: 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question 10 - Accessible College Student Portal</title>
+    <style>
+        html, body { height: 100%; }
+        body { margin: 0; padding: 14px; box-sizing: border-box; font-family: Arial, sans-serif; font-size: 16px; background: #fdfaf0; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+        header, section, nav, footer, aside, article, fieldset, .box, .card { border: 1px solid #14532d; padding: 8px; background: #fff; }
+        h1, h2, h3, legend { color: #14532d; margin: 0 0 6px; }
+        table { width: 100%; border-collapse: collapse; }
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header>
+        <h1>Student Portal</h1>
+        <p>An accessible learning environment for everyone</p>
+        <nav aria-label="Quick links">
+            <a href="#notices">Notices</a><a href="#courses">Courses</a><a href="#schedule">Schedule</a><a href="#faculty">Faculty</a><a href="#contact">Contact</a>
+        </nav>
+    </header>
+    <main id="main" class="layout">
+        <div>
+            <section id="notices" aria-labelledby="h-notices">
+                <h2 id="h-notices">Announcements</h2>
+                <ul>
+                    <li>Mid-term exams start on December 2.</li>
+                    <li>College closed on December 25 for holidays.</li>
+                    <li>New books added to the central library.</li>
+                    <li>Sports week registration is now open.</li>
+                </ul>
+            </section>
+            <section id="courses" aria-labelledby="h-courses">
+                <h2 id="h-courses">Available Courses</h2>
+                <table>
+                    <caption>Courses offered this semester</caption>
+                    <thead><tr><th scope="col">Course</th><th scope="col">Code</th><th scope="col">Credits</th><th scope="col">Instructor</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Web Technologies</th><td>WT-101</td><td>4</td><td>Dr. Kamal Dhanda</td></tr>
+                        <tr><th scope="row">Programming in C</th><td>CS-102</td><td>4</td><td>Prof. Neha Verma</td></tr>
+                        <tr><th scope="row">Engineering Maths</th><td>MA-103</td><td>3</td><td>Dr. Rohit Mehta</td></tr>
+                    </tbody>
+                </table>
+            </section>
+            <section id="schedule" aria-labelledby="h-sched">
+                <h2 id="h-sched">Class Schedule</h2>
+                <table>
+                    <caption>Weekly timetable</caption>
+                    <thead><tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Subject</th><th scope="col">Room</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Monday</th><td>9:00 - 10:00</td><td>Programming in C</td><td>101</td></tr>
+                        <tr><th scope="row">Tuesday</th><td>10:00 - 11:00</td><td>Web Technologies</td><td>Lab 2</td></tr>
+                        <tr><th scope="row">Wednesday</th><td>11:00 - 12:00</td><td>Engineering Maths</td><td>104</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+        <div>
+            <section id="faculty" aria-labelledby="h-fac">
+                <h2 id="h-fac">Faculty Member</h2>
+                <p><span class="avatar" role="img" aria-label="Initials of Dr. Kamal Dhanda">KD</span><strong>Dr. Kamal Dhanda</strong></p>
+                <p>Professor, Department of CSE</p>
+                <p>Email: <a href="mailto:kamal@college.edu">kamal@college.edu</a></p>
+            </section>
+            <section id="contact" aria-labelledby="h-contact">
+                <h2 id="h-contact">Contact Form</h2>
+                <form action="#" method="post">
+                    <label for="fname">Full Name: <span aria-hidden="true">*</span></label>
+                    <input type="text" id="fname" name="fname" required aria-required="true" placeholder="Enter your full name">
+                    <label for="femail">Email: <span aria-hidden="true">*</span></label>
+                    <input type="email" id="femail" name="femail" required aria-required="true" placeholder="you@example.com">
+                    <label for="fmsg">Message: <span aria-hidden="true">*</span></label>
+                    <textarea id="fmsg" name="fmsg" rows="3" required aria-required="true" placeholder="Type your message here"></textarea>
+                    <button type="submit" accesskey="s">Submit</button>
+                    <button type="reset" accesskey="c">Clear</button>
+                    <p><small>Shortcuts: Alt+S to submit, Alt+C to clear. Use Tab to navigate.</small></p>
+                </form>
+            </section>
+            <section aria-labelledby="h-acc">
+                <h2 id="h-acc">Accessibility Features</h2>
+                <ul>
+                    <li><strong>Semantic elements:</strong> header, nav, main, section, footer</li>
+                    <li><strong>Alt text and ARIA labels</strong> for non-text content</li>
+                    <li><strong>Explicit labels</strong> linked to every form field</li>
+                    <li><strong>Keyboard friendly:</strong> skip link and visible focus</li>
+                    <li><strong>High contrast</strong> colors and table scope attributes</li>
+                </ul>
+            </section>
+        </div>
+    </main>
+    <footer><p>Standards: WCAG 2.1 AA guidelines &bull; &copy; 2026 Student Portal, designed by Tanish</p></footer>
+</body>
+</html>
+Output Screenshot:
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Experiment No. 11
+Aim: Create a webpage styled using inline, internal, and external CSS, demonstrating selectors, colors, units, typography, and basic text styling.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Basics Lab 21-22 - Jeet Arora (G-16)</title>
+
+  <link rel="stylesheet" href="11styles.css">
+
+  <style>
+    
+    h2 {
+      color: #1d4e89;
+      border-bottom: 2px solid #1d4e89;
+      padding-bottom: 3px;
+    }
+
+    h3, h4 {
+      color: #333;
+      margin: 0;
+    }
+
+    .selectors code {
+      background: #e1e8f0;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-weight: bold;
+    }
+
+    a[target="_blank"] {
+      color: #b3261e;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline wavy;
+      color: #1d4e89;
+    }
+
+    .intro::first-letter {
+      font-size: 1.8em;
+      font-weight: bold;
+      color: #1d4e89;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>CSS Styling &amp; Selectors</h1>
+    <p class="tagline">Inline, Internal &amp; External CSS | Jeet Arora | Roll No: 2610990455 | Group: G-16</p>
+  </header>
+
+  <main>
+   
+    <section>
+      <h2>1. Three Ways to Apply CSS</h2>
+      <div class="grid">
+        <p class="cell span2 intro">
+          <strong>External &amp; Internal CSS:</strong> The layout grid and print styles come from <code>project lab 21-22.css</code>, while headings, links, and this first-letter drop-cap are styled inside the <code>&lt;style&gt;</code> tag.
+        </p>
+        <p class="cell span2" style="background-color: #fff3cd; color: #664d03; border-left: 5px solid #ffc107;">
+          <strong>Inline CSS:</strong> Styled directly inside the HTML <code>style</code> attribute. Inline rules have the highest priority and override external or internal styles.
+        </p>
+      </div>
+    </section>
+
+   
+    <section class="selectors">
+      <h2>2. CSS Selectors</h2>
+      <div class="grid">
+        <p class="cell"><code>p</code> - Element selector</p>
+        <p class="cell"><code>.intro</code> - Class selector</p>
+        <p class="cell"><code>#special</code> - ID selector</p>
+        <p class="cell"><code>h3, h4</code> - Group selector</p>
+        <p class="cell"><code>.selectors code</code> - Descendant</p>
+        <p class="cell"><code>a[target]</code> - Attribute selector</p>
+        <p class="cell"><code>a:hover</code> - Pseudo-class</p>
+        <p class="cell"><code>::first-letter</code> - Pseudo-element</p>
+        <p class="cell span2" id="special">ID Selector (#special): Overrides normal class styles using purple bold text.</p>
+        <p class="cell span2">Attribute &amp; Pseudo-class: Hover over <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">MDN CSS Docs</a> to see the hover effect.</p>
+      </div>
+    </section>
+
+ 
+    <section>
+      <h2>3. CSS Color Formats</h2>
+      <div class="grid">
+        <div class="cell sw" style="background: crimson;">Named: crimson</div>
+        <div class="cell sw" style="background: #2e7d32;">HEX: #2e7d32</div>
+        <div class="cell sw" style="background: #07c;">Short HEX: #07c</div>
+        <div class="cell sw" style="background: rgb(25, 118, 210);">RGB: rgb(25, 118, 210)</div>
+        <div class="cell sw" style="background: rgba(25, 118, 210, 0.35); color: #111;">RGBA: 35% opacity</div>
+        <div class="cell sw" style="background: hsl(280, 60%, 45%);">HSL: hsl(280, 60%, 45%)</div>
+        <div class="cell sw" style="background: hsla(280, 60%, 45%, 0.3); color: #111;">HSLA: 30% opacity</div>
+        <div class="cell sw" style="background: #fff; color: #1d4e89; border: 2px solid #1d4e89;">Text &amp; Border Color</div>
+      </div>
+    </section>
+
+  
+    <section>
+      <h2>4. CSS Measurement Units</h2>
+      <div class="grid">
+        <div class="cell"><span><code>px</code> - Fixed: 100px</span><div class="track"><div class="bar" style="width: 100px;"></div></div></div>
+        <div class="cell"><span><code>%</code> - Parent width: 65%</span><div class="track"><div class="bar" style="width: 65%;"></div></div></div>
+        <div class="cell"><span><code>em</code> - Element font: 7em</span><div class="track"><div class="bar" style="width: 7em;"></div></div></div>
+        <div class="cell"><span><code>rem</code> - Root font: 7rem</span><div class="track"><div class="bar" style="width: 7rem;"></div></div></div>
+        <div class="cell"><span><code>vw</code> - Viewport: 10vw</span><div class="track"><div class="bar" style="width: 10vw;"></div></div></div>
+        <div class="cell"><span><code>cm</code> - Physical: 3cm</span><div class="track"><div class="bar" style="width: 3cm;"></div></div></div>
+        <div class="cell"><span><code>mm</code> - Physical: 30mm</span><div class="track"><div class="bar" style="width: 30mm;"></div></div></div>
+        <div class="cell"><span><code>pt</code> - Points: 85pt</span><div class="track"><div class="bar" style="width: 85pt;"></div></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Typography Properties</h2>
+      <div class="grid">
+        <p class="cell serif">font-family: Georgia, serif</p>
+        <p class="cell sans">font-family: Arial, sans-serif</p>
+        <p class="cell mono">font-family: "Courier New", monospace</p>
+        <p class="cell" style="font-size: 12px;">font-size: 12px (small)</p>
+        <p class="cell" style="font-size: 1.25rem;">font-size: 1.25rem</p>
+        <p class="cell" style="font-weight: 700;">font-weight: 700 (bold)</p>
+        <p class="cell" style="font-style: italic;">font-style: italic</p>
+        <p class="cell" style="font-variant: small-caps;">font-variant: small-caps</p>
+        <p class="cell" style="font: italic bold 0.95rem Georgia, serif;">font shorthand: italic bold Georgia</p>
+        <p class="cell span3" style="line-height: 1.8;">
+          <strong>line-height: 1.8</strong> - Adds extra vertical spacing between lines of wrapped text so paragraphs are easier to read.
+        </p>
+      </div>
+    </section>
+
+ 
+    <section>
+      <h2>6. Basic Text Styling</h2>
+      <div class="grid">
+        <p class="cell center">text-align: center</p>
+        <p class="cell right">text-align: right</p>
+        <p class="cell span2 justify">
+          <strong>text-align: justify</strong> - Stretches spacing between words so both the left and right edges line up neatly like a newspaper column.
+        </p>
+        <p class="cell" style="text-transform: uppercase;">text-transform: uppercase</p>
+        <p class="cell" style="text-decoration: underline;">text-decoration: underline</p>
+        <p class="cell" style="text-decoration: line-through;">text-decoration: line-through</p>
+        <p class="cell" style="text-decoration: overline;">text-decoration: overline</p>
+        <p class="cell" style="letter-spacing: 3px;">letter-spacing: 3px</p>
+        <p class="cell" style="word-spacing: 10px;">word-spacing: 10px</p>
+        <p class="cell" style="text-indent: 28px;">text-indent: 28px indents the first line.</p>
+        <p class="cell" style="text-shadow: 1px 1px 3px #888; font-weight: bold;">text-shadow: 1px 1px 3px</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Submitted by Jeet Arora | Roll No: 2610990455 | Group: G-16
+  </footer>
+</body>
+</html>
+
+
+      
+
+Experiment No. 12
+Aim: Create a student profile webpage demonstrating element, class, ID, attribute, and combined selectors along with specificity and inheritance.
+Program : <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile -  (G-16)</title>
+
+  <link rel="stylesheet" href="12styles.css">
+
+  <style>
+    /* Internal CSS */
+    h2 {
+      color: #1d4e89;
+      border-bottom: 2px solid #1d4e89;
+      padding-bottom: 4px;
+    }
+
+    h3, h4 {
+      color: #1e293b;
+      margin: 2px 0;
+    }
+
+    .profile-sec code {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-weight: bold;
+    }
+
+    a[target="_blank"] {
+      color: #b3261e;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline wavy;
+    }
+
+    .intro::first-letter {
+      font-size: 1.7em;
+      font-weight: bold;
+      color: #1d4e89;
+    }
+
+    /* Specificity rules */
+    .spec-demo {
+      color: #475569;
+    }
+
+    .spec-class {
+      color: #15803d;
+      font-weight: bold;
+      border-left: 4px solid #15803d;
+    }
+
+    p.spec-combined {
+      color: #0369a1;
+      font-weight: bold;
+      border-left: 4px solid #0369a1;
+    }
+
+    #spec-id {
+      color: #7b1fa2;
+      font-weight: bold;
+      background: #f3e5f5;
+      border-left: 4px solid #7b1fa2;
+    }
+
+    /* Inheritance example */
+    .inherit-parent {
+      color: #1d4e89;
+      font-family: Georgia, "Times New Roman", serif;
+      background: #eef4fb;
+      border-left: 4px solid #1d4e89;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Student Profile </h1>
+    <p class="tagline">B.E. Computer Science &amp; Engineering (CSE Core) | Roll No: 2610990455 | Group: G-16</p>
+  </header>
+
+  <main>
+    <!-- 1. Overview & CSS types -->
+    <section class="profile-sec">
+      <h2>1. Student Overview &amp; CSS Inclusion Methods</h2>
+      <div class="grid">
+        <p class="cell span2 intro">
+          Welcome to the student profile of <strong></strong> (Roll No: <strong>2610990785</strong>, Group: <strong>G-16</strong>). The main grid layout and print styles are loaded from <code>profile.css</code>, while headings, links, and this drop-cap are styled inside the <code>&lt;style&gt;</code> tag.
+        </p>
+        <p class="cell">
+          <strong>Subjects:</strong> C Programming, Linear Algebra &amp; Calculus, Fundamentals of CS, Web Technologies, Rudiments of AI.
+        </p>
+        <p class="cell" style="background-color: #fff3cd; color: #664d03; border-left: 4px solid #ffc107;">
+          <strong>Inline CSS:</strong> Applied directly inside the <code>style</code> attribute on this box. It gets the highest priority.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Selectors -->
+    <section class="profile-sec">
+      <h2>2. CSS Selectors (Element, Class, ID, Attribute &amp; Combined)</h2>
+      <div class="grid">
+        <p class="cell"><strong>Element (<code>p</code>):</strong> Applies styles to every paragraph tag on the page.</p>
+        <p class="cell highlight-card"><strong>Class (<code>.highlight-card</code>):</strong> Reusable class style applied to selected cards.</p>
+        <p class="cell" id="student-badge"><strong>ID (<code>#student-badge</code>):</strong> Unique ID used for Roll No. 2610990455.</p>
+        <p class="cell"><strong>Attribute (<code>a[target="_blank"]</code>):</strong> Styles <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">MDN CSS Docs</a> on hover.</p>
+        <div class="cell span2">
+          <strong>Group Selector (<code>h3, h4</code>):</strong> Styles multiple headings together:
+          <h3>Course: B.E. CSE Core</h3>
+          <h4>College: Chitkara University, Punjab</h4>
+        </div>
+        <p class="cell span2">
+          <strong>Descendant Selector (<code>.profile-sec code</code>):</strong> Styles only <code>&lt;code&gt;</code> tags inside <code>.profile-sec</code> without changing code tags outside it.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Specificity -->
+    <section class="profile-sec">
+      <h2>3. CSS Specificity Hierarchy</h2>
+      <div class="grid">
+        <p class="cell spec-demo">
+          <strong>1. Element Selector (<code>p</code>):</strong> Lowest priority; gets overridden if a class, ID, or inline style matches.
+        </p>
+        <p class="cell spec-demo spec-class">
+          <strong>2. Class Selector (<code>.spec-class</code>):</strong> Stronger than element selectors; makes the text green.
+        </p>
+        <p class="cell spec-demo spec-class spec-combined">
+          <strong>3. Combined (<code>p.spec-combined</code>):</strong> Element + class beats a single class selector; makes the text blue.
+        </p>
+        <p class="cell spec-demo spec-class" id="spec-id">
+          <strong>4. ID Selector (<code>#spec-id</code>):</strong> Beats all classes and element tags; only inline CSS can override it.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. Inheritance -->
+    <section class="profile-sec">
+      <h2>4. CSS Inheritance (Inherited vs. Non-Inherited)</h2>
+      <div class="grid">
+        <div class="cell span2 inherit-parent">
+          <strong>Parent Container (<code>.inherit-parent</code> - Georgia font, Blue text):</strong>
+          <p class="cell" style="margin-top: 6px;">
+            This child <code>&lt;p&gt;</code> automatically inherits <code>font-family: Georgia</code> and the blue text color from its parent without declaring them again.
+          </p>
+        </div>
+        <div class="cell span2">
+          <strong>Non-Inherited Properties:</strong>
+          <p class="cell" style="margin-top: 6px;">
+            Box model properties like <code>border</code>, <code>padding</code>, <code>margin</code>, and <code>background</code> do not pass down to child tags automatically.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Submitted by  | Roll No: 2610990785 | Group: G-16
+  </footer>
+</body>
+</html>
+OUTPUT:      
+
+
+
+Experiment No. 13
+Aim:  Design a product/service card layout using margins, padding, borders, backgrounds, width, height, and the CSS box-sizing property.
+Program: 
+13                                                                                                                        <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Cards - CSS Box Model & Box-Sizing</title>
+  <style>
+   
+sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+      border-bottom: 3px solid #1a365d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 {
+      font-size: clamp(17px, 2vh, 21px);
+    }
+
+    .header span {
+      font-size: clamp(11px, 1.3vh, 13px);
+      background-color: #1a365d;
+      padding: 4px 10px;
+      width: 100%;
+      flex: 1;
+      padding: 8px;
+      background-color: #dfe6ed;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    
+
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    }
+
+    .card-btn {
+      width: 100%;
+      padding: 8px 12px;
+      margin-top: 6px;
+      background-color: #2c5282;
+      color: #ffffff;
+      border: 1px solid #1a365d;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+    }
+
+    }
+
+    .content-box-demo {
+      box-sizing: content-box;
+      width: 44%;
+      padding: 10px 12px;
+      border: 4px solid #d69e2e;
+      background-color: #fefcbf;
+      color: #5f370e;
+      font-size: clamp(11px, 1.3vh, 13px);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+
+    <!-- HEADER -->
+    <header class="header">
+      <h1>Cloud Services &mdash; CSS Box Model</h1>
+      <span>Hosting &amp; Infrastructure Plans</span>
+    </header>
+
+    <!-- 2x2 PRODUCT / SERVICE CARDS -->
+    <main class="cards-container">
+
+      <!-- CARD 1 -->
+      <article class="service-card">
+        <div class="card-top">
+          <h2>Starter Hosting</h2>
+          <span class="price-badge">$9 / mo</span>
+        </div>
+        <p>Reliable shared hosting for personal portfolios and static websites.</p>
+        <ul class="feature-list">
+          <li>10 GB SSD Storage</li>
+          <li>Free SSL Certificate</li>
+          <li>Daily Automated Backups</li>
+        </ul>
+        <div>
+          <div class="box-spec">
+            <strong>Box Model:</strong> margin: 8px | padding: 16px | border: 2px | box-sizing: border-box
+          </div>
+          <a href="#starter" class="card-btn">Select Starter Plan</a>
+        </div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="service-card card-featured">
+        <div class="card-top">
+          <h2>Cloud VPS Pro</h2>
+          <span class="price-badge">$24 / mo</span>
+        </div>
+        <p>Dedicated virtual CPU and RAM for web apps and APIs.</p>
+        <ul class="feature-list">
+          <li>4 vCPU Cores &amp; 8 GB RAM</li>
+          <li>80 GB NVMe Storage</li>
+          <li>Full Root Linux Access</li>
+        </ul>
+        <div>
+          <div class="box-spec">
+            <strong>Box Model:</strong> margin: 8px | padding: 16px | border: 2px | background: #edf2f7
+          </div>
+          <a href="#vps" class="card-btn">Select VPS Plan</a>
+        </div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article class="service-card card-green">
+        <div class="card-top">
+          <h2>Managed Database</h2>
+          <span class="price-badge">$19 / mo</span>
+        </div>
+        <p>High-availability PostgreSQL &amp; MySQL database clusters.</p>
+        <ul class="feature-list">
+          <li>Automated Failover</li>
+          <li>Point-in-Time Recovery</li>
+          <li>24/7 Query Monitoring</li>
+        </ul>
+        <div>
+          <div class="box-spec">
+            <strong>Box Model:</strong> margin: 8px | padding: 16px | border: 2px | background: #f0fff4
+          </div>
+          <a href="#db" class="card-btn">Select Database Plan</a>
+        </div>
+      </article>
+
+      <!-- CARD 4 -->
+      <article class="service-card card-warm">
+        <div class="card-top">
+          <h2>Security &amp; CDN</h2>
+          <span class="price-badge">$14 / mo</span>
+        </div>
+        <p>Global content delivery with DDoS protection and firewall rules.</p>
+        <ul class="feature-list">
+          <li>Global Edge Caching</li>
+          <li>Web Application Firewall</li>
+          <li>99.99% Uptime SLA</li>
+        </ul>
+        <div>
+          <div class="box-spec">
+            <strong>Box Model:</strong> margin: 8px | padding: 16px | border: 2px | background: #fdf8ed
+          </div>
+          <a href="#security" class="card-btn">Select Security Plan</a>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- BOX-SIZING PROPERTY COMPARISON -->
+    <section class="box-sizing-section">
+      <h3>CSS <code>box-sizing</code> Property Comparison (Both have padding: 10px 12px &amp; border: 4px)</h3>
+      <div class="comparison-row">
+        <div class="border-box-demo">
+          <strong><code>box-sizing: border-box</code></strong><br />
+          Padding and 4px border stay <em>inside</em> the declared width &amp; height, keeping card alignment exact.
+        </div>
+        <div class="content-box-demo">
+          <strong><code>box-sizing: content-box</code> (Default)</strong><br />
+          Padding and 4px border are added <em>outside</em> the declared width &amp; height, expanding total box size.
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>
+OUTPUT:
+
+Experiment No. 14
+Aim:  Develop a responsive food menu or product catalogue using CSS Flexbox for alignment, spacing, direction, wrapping, and sizing.
+Program:
+
+Program: 14                                                                                                                      <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport
+" content="width=device-width, initial-scale=1.0" />
+  <title>GreenLeaf Bistro - Responsive Food Menu</title>
+  <style>
+      height: 100vh;
+      overflow: hidden;
+      background-color: #dfe6ed;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #2d3748;
+      font-size: clamp(12.5px, 1.4vh, 15px);
+      line-height: 1.4;}
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      html, body {
+        width: 100vw;
+        height: 100vh;
+      }
+    }
+
+    
+
+    .menu-header h1 {
+      font-size: clamp(17px, 2vh, 22px);
+    }
+
+    .header-hours {
+      font-size: clamp(11px, 1.3vh, 13px);
+      padding: 4px 10px;
+      background-color: #1a365d;
+      border: 1px solid #63b3ed;
+    }
+
+    
+    }
+
+    .combo-footer {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      background-color: #edf2f7;
+      border-top: 2px solid #94a3b8;
+    }
+
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-container">
+
+    <!-- HEADER -->
+    <header class="menu-header">
+      <h1>GreenLeaf Bistro</h1>
+      <span class="header-hours">Open Daily &bull; 8:00 AM &ndash; 10:00 PM</span>
+    </header>
+
+    <!-- CATEGORY NAVIGATION -->
+    <nav class="category-bar">
+      <span class="cat-pill active">All Items</span>
+      <span class="cat-pill">Breakfast</span>
+      <span class="cat-pill">Mains</span>
+      <span class="cat-pill">Bowls</span>
+      <span class="cat-pill">Beverages</span>
+      <span class="cat-pill">Desserts</span>
+    </nav>
+
+    <!-- RESPONSIVE FLEXBOX MENU CARDS -->
+    <main class="menu-grid">
+
+      <!-- ITEM 1 -->
+      <article class="menu-card card-tint-green">
+        <div class="card-top">
+          <h2>Avocado Sourdough Toast</h2>
+          <span class="price">$8.50</span>
+        </div>
+        <p class="dish-desc">Smashed Hass avocado, cherry tomatoes, toasted seeds, and olive oil on artisan sourdough.</p>
+        <div class="card-bottom">
+          <span class="diet-tag">Vegetarian</span>
+          <a href="#order-1" class="add-btn">+ Add Item</a>
+        </div>
+      </article>
+
+      <!-- ITEM 2 -->
+      <article class="menu-card card-tint-warm">
+        <div class="card-top">
+          <h2>Spiced Paneer Wrap</h2>
+          <span class="price">$9.00</span>
+        </div>
+        <p class="dish-desc">Chargrilled cottage cheese, mint yogurt dressing, pickled onions, and crisp lettuce in whole wheat.</p>
+        <div class="card-bottom">
+          <span class="diet-tag">Chef's Special</span>
+          <a href="#order-2" class="add-btn">+ Add Item</a>
+        </div>
+      </article>
+
+      <!-- ITEM 3 -->
+      <article class="menu-card card-tint-blue">
+        <div class="card-top">
+          <h2>Margherita Flatbread</h2>
+          <span class="price">$11.50</span>
+        </div>
+        <p class="dish-desc">Stone-baked thin crust topped with crushed plum tomatoes, fresh mozzarella, and sweet basil leaves.</p>
+        <div class="card-bottom">
+          <span class="diet-tag">Wood-Fired</span>
+          <a href="#order-3" class="add-btn">+ Add Item</a>
+        </div>
+      </article>
+
+      <!-- ITEM 4 -->
+      <article class="menu-card">
+        <div class="card-top">
+          <h2>Harvest Quinoa Bowl</h2>
+          <span class="price">$10.50</span>
+        </div>
+        <p class="dish-desc">Tri-color quinoa, roasted sweet potatoes, chickpeas, baby spinach, and lemon tahini drizzle.</p>
+        <div class="card-bottom">
+          <span class="diet-tag">Gluten-Free</span>
+          <a href="#order-4" class="add-btn">+ Add Item</a>
+        </div>
+      </article>
+
+      <!-- ITEM 5 -->
+      <article class="menu-card card-tint-blue">
+        <div class="card-top">
+          <h2>Cold Brew Iced Latte</h2>
+          <span class="price">$4.50</span>
+        </div>
+        <p class="dish-desc">Slow-steeped single-origin Arabica coffee poured over ice with chilled oat or dairy milk.</p>
+        <div class="card-bottom">
+          <span class="diet-tag">Beverage</span>
+          <a href="#order-5" class="add-btn">+ Add Item</a>
+        </div>
+      </article>
+
+      <!-- ITEM 6 -->
+      <article class="menu-card card-tint-warm">
+        <div class="card-top">
+          <h2>Warm Berry Oat Crumble</h2>
+          <span class="price">$6.00</span>
+        </div>
+        <p class="dish-desc">Baked mixed forest berries layered under a golden cinnamon rolled-oat and almond crust.</p>
+        <div class="card-bottom">
+          <span class="diet-tag">Dessert</span>
+          <a href="#order-6" class="add-btn">+ Add Item</a>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- FOOTER COMBO BAR -->
+    <footer class="combo-footer">
+      <div class="combo-info">
+        <strong>Weekday Lunch Combo:</strong> Pair any Main or Bowl with a Cold Brew Latte for <strong>$13.50</strong>.
+      </div>
+      <div class="service-note">
+        <strong>Table &amp; Pickup</strong>
+<br />
+        Counter #2 &bull; Free Wi-Fi
+      </div>
+    </footer>
+
+  </div>
+
+
+</body>
+</html>
+OUTPUT: 
+
+Experiment No. 15
+Aim:  A news portal needs to work across mobile phones, tablets, and desktops. Create a responsive webpage using viewport units, relative units, breakpoints, and media queries.
+Program:
+15                                                                                                         <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Daily Chronicle - Responsive News Portal</title>
+  <style>
+    
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      /* Fluid root font size using viewport minimum (vmin) for rem scaling */
+      font-size: clamp(12px, 1.48vmin, 15.5px);
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.42;
+      color: #2d3748;
+      background-color: #dfe6ed;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      html, body {
+        width: 100vw;
+        height: 100vh;
+      }
+    }
+
+    
+      font-weight: bold;
+      text-transform: uppercase;
+      padding: 0.16em 0.55em;
+      background-color: #2c5282;
+      color: #ffffff;
+    }
+
+   
+   
+
+      .lead-highlights {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 1.2vmin 1.5vmin;
+        background-color: #edf2f7;
+        border: 1px solid #cbd5e1;
+      }
+
+      .lead-highlights h3 {
+        font-size: 0.92rem;
+        color: #2c5282;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 0.25em;
+      }
+
+      .lead-highlights ul {
+        padding-left: 1.2em;
+        font-size: 0.85rem;
+        color: #2d3748;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35em;
+      }
+
+      .mission-note {
+        padding: 0.4em 0.6em;
+        background-color: #ffffff;
+        border-left: 3px solid #2c5282;
+        font-size: 0.82rem;
+        color: #1a365d;
+      }
+
+
+      .card-takeaways strong {
+        color: #1a365d;
+      }
+
+      .extra-brief {
+        display: block;
+      }
+    }
+
+    /* =================================================================
+       5. DESKTOP BREAKPOINT (min-width: 64.0625em / 1025px)
+       ================================================================= */
+    @media (min-width: 64.0625em) {
+      .news-grid {
+        grid-template-columns: 1.4fr 1fr 0.95fr;
+        grid-template-rows: 1fr 1fr;
+      }
+
+      /* Lead story spans both rows in left column */
+      .card-lead {
+        grid-column: 1 / 2;
+        grid-row: 1 / 3;
+      }
+  </style>
+</head>
+<body>
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <h1>The Daily Chronicle</h1>
+    <span class="edition-meta">Tuesday, November 24, 2026</span>
+  </header>
+
+  <!-- BREAKING NEWS TICKER -->
+  <div class="ticker-bar">
+    <span class="ticker-label">Breaking</span>
+    <span>Private aerospace alliance signs multi-satellite propulsion agreement for 30 Earth-observation spacecraft.</span>
+  </div>
+
+  <!-- RESPONSIVE CATEGORY NAVIGATION -->
+  <nav class="category-nav">
+    <a href="#top" class="nav-item active">Top Stories</a>
+    <a href="#space" class="nav-item">Space</a>
+    <a href="#tech" class="nav-item">Technology</a>
+    <a href="#science" class="nav-item">Science</a>
+    <a href="#climate" class="nav-item">Climate</a>
+    <a href="#education" class="nav-item">Education</a>
+  </nav>
+
+  <!-- RESPONSIVE MULTI-DEVICE NEWS GRID -->
+  <main class="news-grid">
+
+    <!-- LEAD STORY -->
+    <article class="news-card card-lead">
+      <div class="lead-main">
+        <div class="card-header">
+          <span class="section-tag">Space &amp; Aerospace</span>
+          <span class="time-stamp">Updated 2h ago</span>
+        </div>
+        <h2>GalaxEye and Bellatrix Partner to Power 30 Earth-Observation Satellites</h2>
+        <p>
+          Bengaluru-based space technology firm GalaxEye has signed an agreement with Bellatrix Aerospace to equip its upcoming 30-satellite constellation with domestically built electric propulsion systems for precise orbital control.
+        </p>
+        <p class="lead-secondary-text">
+          The Drishti constellation combines multi-spectral optical sensors with synthetic aperture radar to deliver uninterrupted all-weather imaging for agriculture, maritime monitoring, and disaster response.
+        </p>
+        <div class="card-footer">
+          <span>By Science &amp; Space Desk</span>
+          <a href="#lead-story" class="read-link">Full Report &rarr;</a>
+        </div>
+      </div>
+
+      <aside class="lead-highlights">
+        <h3>Key Mission Highlights</h3>
+        <ul>
+          <li>Electric thrusters maintain exact orbital altitude for repeat daily passes.</li>
+          <li>All-weather radar imaging penetrates cloud cover during monsoon seasons.</li>
+          <li>Strengthens domestic supply chains for commercial low-Earth-orbit fleets.</li>
+        </ul>
+        <div class="mission-note">
+          <strong>Constellation Target:</strong> 30 micro-satellites scheduled for phased deployment starting 2027.
+        </div>
+      </aside>
+    </article>
+
+    <!-- STORY 2: ASTRONOMY -->
+    <article class="news-card card-science">
+      <div class="card-header">
+        <span class="section-tag tag-green">Astronomy</span>
+        <span class="time-stamp">4h ago</span>
+      </div>
+      <h2>Full Moon Reaches 100% Illumination Across Night Skies Tonight</h2>
+      <p>
+        Skywatchers across northern latitudes can observe the bright ray systems of the Copernicus and Tycho lunar craters with basic binoculars as the Moon reaches peak brightness shortly after sunset.
+      </p>
+      <div class="card-takeaways">
+        <strong>Viewing Window:</strong> Best visibility begins 45 minutes after local moonrise in clear skies.
+      </div>
+      <div class="card-footer">
+        <span>Visibility: Clear</span>
+        <a href="#moon-guide" class="read-link">Sky Map &rarr;</a>
+      </div>
+    </article>
+
+    <!-- STORY 3: TECHNOLOGY & EDUCATION -->
+    <article class="news-card">
+      <div class="card-header">
+        <span class="section-tag">Technology</span>
+        <span class="time-stamp">5h ago</span>
+      </div>
+      <h2>Engineering Institutes to Add 6,000 Seats in Robotics and Physical AI</h2>
+      <p>
+        New undergraduate and postgraduate programs launching in the upcoming academic cycle will focus on autonomous robotics, embodied artificial intelligence, and embedded sensor systems.
+      </p>
+      <div class="card-takeaways">
+        <strong>Curriculum Focus:</strong> Combines Linux hardware labs, control theory, and edge-AI deployment.
+      </div>
+      <div class="card-footer">
+        <span>Higher Education</span>
+        <a href="#ai-seats" class="read-link">Details &rarr;</a>
+      </div>
+    </article>
+
+    <!-- STORY 4: EARTH & CLIMATE -->
+    <article class="news-card card-climate">
+      <div class="card-header">
+        <span class="section-tag tag-amber">Earth Science</span>
+        <span class="time-stamp">7h ago</span>
+      </div>
+      <h2>Ancient Rock Isotopes Reveal Three-Stage Rise in Earth's Oxygen</h2>
+      <p>
+        New geochemical analysis of marine sedimentary rocks shows deep oceans took hundreds of millions of years after initial atmospheric buildup to reach modern oxygen levels.
+      </p>
+      <div class="card-takeaways">
+        <strong>Key Finding:</strong> Deep-ocean oxygenation directly enabled the diversification of complex marine life.
+      </div>
+      <div class="card-footer">
+        <span>Climate &amp; Geology</span>
+        <a href="#oxygen-study" class="read-link">Read Study &rarr;</a>
+      </div>
+    </article>
+
+    <!-- STORY 5: TRENDING BRIEFINGS -->
+    <section class="news-card card-trending">
+      <div class="card-header">
+        <span class="section-tag">Trending Briefs</span>
+        <span class="time-stamp">Live Feed</span>
+      </div>
+      <ul class="trending-list">
+        <li><strong>1. Arctic Research:</strong> Ice core records map ancient glacial cycle shifts.</li>
+        <li><strong>2. Orbital Tech:</strong> Hall-effect thrusters extend small-satellite lifespans.</li>
+        <li><strong>3. Campus Labs:</strong> Physical AI and robotics curricula expand nationwide.</li>
+        <li class="extra-brief"><strong>4. Clean Grid:</strong> Utility-scale battery storage hits record quarterly capacity.</li>
+        <li class="extra-brief"><strong>5. Open Source:</strong> Linux kernel 6.13 introduces faster filesystem scheduling.</li>
+      </ul>
+      <div class="card-footer">
+        <span>5-Min Digest</span>
+        <a href="#all-briefs" class="read-link">All Briefs &rarr;</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="portal-footer">
+    <span>&copy; 2026 The Daily Chronicle</span>
+    <span>News &bull; Science &bull; Technology &bull; World</span>
+  </footer>
+
+</body>
+</html>
+ 
+OUTPUT:
+
+49
+
+
+
+
