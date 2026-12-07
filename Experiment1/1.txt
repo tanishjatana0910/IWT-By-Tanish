@@ -1,0 +1,82 @@
+Assignment: Client-Server Architecture & HTTP Inspection via Browser DevTools
+
+1. An Overview of the Client-Server Architecture
+
+Client-Server Architecture: A distributed system where the workload is split between two entities: a "requester" (Client) that asks for a service and a "provider" (Server) that supplies it. They communicate over a network.
+Components:
+
+Client: The front-end interface, whether it's a browser, mobile app, or a command-line tool. It collects user inputs, packages them into standard requests, and presents the server's replies back to the user.
+
+Server: The robust host or cluster that receives client requests, runs application logic, accesses data storage (databases), and then sends back the correct response.
+Communication Protocol: Mainly driven by HTTP/HTTPS at the application level. They typically use TCP/IP for reliable data transfer, although HTTP/3 can use UDP.
+
+Advantages:
+
+Separation of Concerns: The front-end (presentation) and back-end (data management, security, business rules) are separate.
+
+Centralized Data Management: Databases and key logic are stored securely on the server.
+
+Scalability: Both the client and server can be expanded or updated independently without affecting the other's interface.
+
+
+2. Understanding HTTP Requests and Responses
+
+The interaction between a client and a server follows a Request-Response Cycle.
+
+A. Structure of an HTTP Request
+The client sends an HTTP request to instruct the server to perform an action. An HTTP request includes:
+Request Line: Specifies the HTTP Method (e.g., GET, POST, PUT, DELETE), the Target path or URL, and the HTTP Version.
+Request Headers: Metadata consisting of key-value pairs such as Host, User-Agent, Accept, Authorization, and Content-Type.
+Request Body (Payload): Optional data sent with the request, typically for POST and PUT requests. It can be in formats like JSON or form data.
+
+B. Structure of an HTTP Response
+The server responds to the client's request with a structured reply:
+Status Line: Indicates the HTTP Version and a status code with a descriptive reason phrase, such as "200 OK" or "404 Not Found."
+Response Headers: Metadata from the server about the response, including Content-Type, Content-Length, Set-Cookie, and Cache-Control.
+Response Body: The actual requested resource (e.g., HTML, JSON, an image file, or CSS).
+Common HTTP Status Codes
+Code Range Category Examples
+
+2xx Success 200 OK, 201 Created
+3xx Redirection 301 Moved Permanently, 304 Not Modified
+4xx Client Error 400 Bad Request, 401 Unauthorized, 404 Not Found
+5xx Server Error 500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable
+
+3. Lab Exercise: Using Browser DevTools to Observe HTTP Traffic
+Browser Developer Tools give us a real-time view of every network interaction that happens when a webpage loads.
+
+Step 1: Open Developer Tools
+On Google Chrome, Mozilla Firefox, or Microsoft Edge, navigate to a test website like https://example.com or https://httpbin.org.
+Press F12 (or right-click on the page, select "Inspect", or use Cmd + Option + I / Ctrl + Shift + I on Mac).
+
+Step 2: Go to the Network Tab
+In the developer tools, click on the "Network" tab.
+Make sure recording is active (indicated by a red circle icon in the top left).
+If you want to keep network logs when navigating between pages, check the "Preserve log" box.
+Refresh the page (F5 or Ctrl + R / Cmd + R).
+
+Step 3: Examine Network Requests
+The "Requests Table" will display all resources requested and their status.
+Click on the main document request (like the one for "example.com" or "get").
+In the pane below, explore the different tabs:
+DevTools Tab Explanation
+Headers Information like Request URL, HTTP Method, Status Code, Remote IP, as well as the Response Headers and Request Headers.
+Payload / Query String Parameters Shows any query parameters appended to the URL, or JSON data sent with POST requests.
+Preview Displays a formatted view of the response, like a rendered JSON tree or clean HTML.
+Response Shows the raw, unprocessed data returned by the server.
+Timing Shows the duration for each stage of the request, including DNS lookup, connection time (TCP/SSL), time to wait for the server to respond (TTFB), and time to download the content.
+
+4. Practical Observation Template
+Use this template to document your findings for specific assignment tasks:
+Target URL: https://example.com
+Request Method: GET
+Status Code: 200 OK
+
+
+Key Request Headers Identified:
+User-Agent: Tells the server which browser and OS is being used.
+Accept: Specifies the MIME types the client can handle (e.g., text/html, application/xhtml+xml).
+Key Response Headers Identified:
+Content-Type: Indicates the format of the response (e.g., text/html; charset=UTF-8).
+Cache-Control: Instructs the browser on how to cache the resource.
+Observed Latency (TTFB): ~45 ms (Time to First Byte).
