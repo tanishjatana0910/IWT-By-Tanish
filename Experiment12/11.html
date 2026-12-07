@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Demo</title>
+
+  <!-- External CSS reference: -->
+   <link rel="stylesheet" href="style.css"> 
+
+  <style>
+    /* Element selector and color name */
+    body {
+      max-width: 500px;
+      margin: 20px auto;
+      padding: 0 14px;
+      font-family: Arial, sans-serif;
+      color: #333;
+      background-color: #f2f5f9;
+    }
+
+    /* Grouping selector and HSL color */
+    h2, h3 {
+      font-family: "Times New Roman", serif;
+      color: hsl(210, 70%, 35%);
+    }
+
+    /* Class selector */
+    .box {
+      background-color: white;
+      margin: 12px 0;
+      padding: 14px;
+      border-radius: 8px;
+    }
+
+    .highlight {
+      background-color: yellow;
+      font-weight: bold;
+    }
+
+    /* ID selector */
+    #special {
+      color: crimson;
+      font-style: italic;
+      text-decoration: underline;
+    }
+
+    /* Descendant selector */
+    .box p {
+      text-align: justify;
+    }
+
+    /* RGB and RGBA colors */
+    .c1 { color: rgb(220, 20, 60); }
+    .c2 { background-color: rgba(0, 128, 0, 0.3); }
+
+    /* Different units */
+    .u1 { font-size: 12px; }
+    .u2 { font-size: 1.2em; }
+    .u3 { font-size: 4vw; }
+
+    /* Text styling */
+    .shadow {
+      font-size: 24px;
+      text-shadow: 2px 2px 4px gray;
+      letter-spacing: 2px;
+    }
+
+    /* Pseudo-class */
+    a { color: #1a5276; }
+    a:hover {
+      color: orange;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <h1 style="color:#174a83; text-align:center;">CSS Demonstration</h1>
+
+  <section class="box">
+    <h2>1. CSS Selectors</h2>
+    <p>This paragraph is styled by the element selector.</p>
+    <p style="color:red; font-size:18px;">Inline CSS makes this paragraph red.</p>
+    <p id="special">This paragraph uses an ID selector.</p>
+    <p class="highlight">This paragraph uses a class selector.</p>
+  </section>
+
+  <section class="box">
+    <h2>2. Colors</h2>
+    <p class="c1">This text uses an RGB color.</p>
+    <p class="c2">This background uses a semi-transparent RGBA color.</p>
+    <p style="color:#8e44ad;">This text uses a hex color.</p>
+    <h3>This heading uses an HSL color.</h3>
+  </section>
+
+  <section class="box">
+    <h2>3. Units</h2>
+    <p class="u1">This text is 12 pixels.</p>
+    <p class="u2">This text uses em units.</p>
+    <p class="u3">This text uses viewport width units.</p>
+  </section>
+
+  <section class="box">
+    <h2>4. Typography and Text</h2>
+    <p class="shadow">Text shadow and letter spacing</p>
+    <p style="text-align:center; text-transform:capitalize;">
+      centered text with capitalized words
+    </p>
+    <p style="font-family:'Courier New',monospace; font-weight:bold;">
+      Bold text in a monospace font.
+    </p>
+    <p><a href="#">Hover over this link.</a></p>
+  </section>
+</body>
+</html>
