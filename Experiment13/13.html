@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Cards | CSS Box Model</title>
+  <style>
+    /* BACKGROUND: page colour; MARGIN 0 removes the default browser gap around the page */
+    body { margin: 0; padding: 20px; background: #eef2f7; font-family: Verdana, sans-serif; color: #333; text-align: center; }
+    h1 { margin: 0 0 5px; color: #1e3a8a; }
+    h2 { margin: 30px 0 10px; color: #1e3a8a; }
+    /* CARD: width and height set the size; box-sizing: border-box includes padding and border INSIDE that size */
+    .card {
+      box-sizing: border-box;
+      display: inline-block;
+      vertical-align: top;
+      width: 240px;
+      height: 310px;
+      margin: 12px;
+      padding: 20px;
+      border: 2px solid #1e3a8a;
+      border-radius: 10px;
+      background: white;
+    }
+    /* BACKGROUND colours per card, BORDER colours per card (class selectors) */
+    .basic { border-color: #0f766e; background: #f0fdfa; }
+    .pro { border-color: #1e3a8a; background: #eff6ff; border-width: 4px; }
+    .premium { border-color: #b45309; background: #fffbeb; border-style: dashed; }
+    .card h3 { margin: 10px 0 5px; }
+    .card p { margin: 6px 0; font-size: 14px; }
+    /* PADDING creates space INSIDE the border; BORDER draws the edge of the badge */
+    .badge { display: inline-block; padding: 4px 12px; border: 1px solid #333; border-radius: 20px; background: #fef08a; font-size: 12px; }
+    .price { margin: 12px 0; padding: 8px; background: #1e3a8a; color: white; font-size: 22px; }
+    /* BUTTON: padding makes it roomy, border and background make it stand out */
+    .btn { display: inline-block; margin-top: 8px; padding: 10px 24px; border: 2px solid #1e3a8a; background: #fff; color: #1e3a8a; text-decoration: none; font-weight: bold; }
+    /* BOX-SIZING DEMO: both boxes have width 200px, padding 20px and border 5px */
+    .box { width: 200px; height: 80px; margin: 10px; padding: 20px; border: 5px solid #b91c1c; background: #fee2e2; display: inline-block; vertical-align: top; }
+    /* content-box (default): total width = 200 + 40 padding + 10 border = 250px */
+    .content-box { box-sizing: content-box; }
+    /* border-box: total width stays exactly 200px because padding and border fit inside */
+    .border-box { box-sizing: border-box; border-color: #15803d; background: #dcfce7; }
+  </style>
+</head>
+<body>
+  <h1>Our Plans</h1>
+  <p>Choose the service that fits you best.</p>
+  <section>
+    <div class="card basic">
+      <span class="badge">Starter</span>
+      <h3>Basic</h3>
+      <p>One website, simple design and email support.</p>
+      <div class="price">&#8377;999</div>
+      <a class="btn" href="#basic">Choose Basic</a>
+    </div>
+    <div class="card pro">
+      <span class="badge">Popular</span>
+      <h3>Pro</h3>
+      <p>Five pages, custom colours and weekly updates.</p>
+      <div class="price">&#8377;2,499</div>
+      <a class="btn" href="#pro">Choose Pro</a>
+    </div>
+    <div class="card premium">
+      <span class="badge">Best Value</span>
+      <h3>Premium</h3>
+      <p>Unlimited pages, full design and priority help.</p>
+      <div class="price">&#8377;4,999</div>
+      <a class="btn" href="#premium">Choose Premium</a>
+    </div>
+  </section>
+  <h2>box-sizing Comparison</h2>
+  <div class="box content-box">content-box<br>total width = 250px</div>
+  <div class="box border-box">border-box<br>total width = 200px</div>
+</body>
+</html>
