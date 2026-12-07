@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spice Garden Menu | CSS Flexbox</title>
+  <style>
+    body { margin: 0; background: #fde9d0; font-family: Verdana, sans-serif; color: #3b2a1a; }
+    /* DIRECTION: flex-direction: column stacks header, tags, menu and footer vertically; max-width + auto margin keep it centred and portrait */
+    .page { display: flex; flex-direction: column; max-width: 520px; min-height: 100vh; margin: 0 auto; background: #fffaf3; box-shadow: 0 0 14px #d9b98e; }
+    /* ALIGNMENT: justify-content (main axis) and align-items (cross axis) centre the header content */
+    header { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; background: #b45309; color: white; text-align: center; }
+    header h1 { margin: 0; }
+    header p { margin: 4px 0 0; font-size: 14px; }
+    /* WRAPPING + SPACING: flex-wrap lets tags drop to a new line; gap adds space between them */
+    .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 15px; }
+    .tags span { padding: 5px 14px; border: 1px solid #b45309; border-radius: 20px; font-size: 13px; background: #fff; }
+    /* WRAPPING + SIZING: each item grows (1), shrinks (1) and starts at 200px, so two fit per row on wide screens and one on narrow ones */
+    .menu { display: flex; flex-wrap: wrap; gap: 14px; padding: 0 15px 15px; }
+    .item { flex: 1 1 200px; display: flex; flex-direction: column; justify-content: space-between; padding: 14px; border: 1px solid #e7cfae; border-radius: 10px; background: #fff; }
+    .item .emoji { font-size: 38px; text-align: center; }
+    .item h3 { margin: 6px 0 4px; }
+    .item p { margin: 0 0 10px; font-size: 13px; }
+    /* ALIGNMENT: space-between pushes name and price to opposite ends of the row */
+    .row { display: flex; justify-content: space-between; align-items: center; }
+    .price { padding: 4px 10px; border-radius: 6px; background: #b45309; color: white; font-weight: bold; }
+    /* DIRECTION + SIZING: the special takes the full row (100%) and lays out as a row instead of a column */
+    .special { flex: 1 1 100%; flex-direction: row; align-items: center; gap: 14px; background: #fef3c7; border-color: #b45309; }
+    .special .emoji { font-size: 56px; }
+    .special .info { flex: 1; }
+    footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding: 14px 20px; background: #3b2a1a; color: #fde9d0; font-size: 13px; }
+    /* RESPONSIVE: on very small screens the special stacks vertically and the footer centres */
+    @media (max-width: 400px) {
+      .special { flex-direction: column; text-align: center; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Spice Garden</h1>
+      <p>Fresh Indian food, made daily</p>
+    </header>
+    <div class="tags"><span>Starters</span><span>Mains</span><span>Breads</span><span>Desserts</span><span>Drinks</span></div>
+    <main class="menu">
+      <div class="item special">
+        <div class="emoji">&#127835;</div>
+        <div class="info">
+          <h3>Chef's Special Thali</h3>
+          <p>Dal, paneer, rice, two rotis, salad and a sweet.</p>
+          <div class="row"><span>Serves 1</span><span class="price">&#8377;249</span></div>
+        </div>
+      </div>
+      <div class="item">
+        <div><div class="emoji">&#129364;</div><h3>Paneer Tikka</h3><p>Smoky grilled cottage cheese cubes.</p></div>
+        <div class="row"><span>Starter</span><span class="price">&#8377;179</span></div>
+      </div>
+      <div class="item">
+        <div><div class="emoji">&#127836;</div><h3>Veg Biryani</h3><p>Fragrant rice with garden vegetables.</p></div>
+        <div class="row"><span>Main</span><span class="price">&#8377;159</span></div>
+      </div>
+      <div class="item">
+        <div><div class="emoji">&#129744;</div><h3>Butter Naan</h3><p>Soft, fresh from the tandoor.</p></div>
+        <div class="row"><span>Bread</span><span class="price">&#8377;45</span></div>
+      </div>
+      <div class="item">
+        <div><div class="emoji">&#127848;</div><h3>Gulab Jamun</h3><p>Warm milk dumplings in sweet syrup.</p></div>
+        <div class="row"><span>Dessert</span><span class="price">&#8377;69</span></div>
+      </div>
+    </main>
+    <footer><span>Open daily 11 AM &ndash; 10 PM</span><span>Call: 98765 43210</span></footer>
+  </div>
+</body>
+</html>
