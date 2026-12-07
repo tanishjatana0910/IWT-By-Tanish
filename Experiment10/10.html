@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student portal for Chitkara University">
+  <title>Student Portal | Chitkara University</title>
+</head>
+
+<body style="max-width:850px; margin:auto; padding:16px; font-family:Arial, sans-serif;">
+
+  <header style="background-color:#1f4e79; color:white; padding:12px;">
+    <h1 style="margin:0;">Chitkara University Student Portal</h1>
+    <p style="margin:4px 0 0;">Welcome back, Tanish (Roll No: 2610990785)</p>
+  </header>
+
+  <main>
+    <section id="dashboard">
+      <h2>Dashboard</h2>
+      <table width="100%" cellpadding="8" border="1" style="text-align:center;">
+        <tr>
+          <td><b>Attendance</b><br>86%</td>
+          <td><b>CGPA</b><br>8.2</td>
+          <td><b>Pending Fees</b><br>Rs. 0</td>
+        </tr>
+      </table>
+      <p>
+        <button type="button">View Timetable</button>
+        <button type="button">Download ID Card</button>
+      </p>
+    </section>
+
+    <section id="notices">
+      <h2>Notices</h2>
+      <p style="background-color:#e8f4fd; border:1px solid #1f4e79; padding:8px;">
+        <b>Info:</b> Mid-semester exams begin on 3 November 2026.
+      </p>
+      <p style="background-color:#fff3cd; border:1px solid #b8860b; padding:8px;">
+        <b>Reminder:</b> Library books must be returned by 30 October.
+      </p>
+    </section>
+
+    <section id="results">
+      <h2>Latest Results</h2>
+      <table width="100%" cellpadding="6" border="1" style="border-collapse:collapse;">
+        <tr style="background-color:#1f4e79; color:white;">
+          <th>Subject</th>
+          <th>Marks</th>
+          <th>Grade</th>
+        </tr>
+        <tr><td>Web Technologies</td><td>88</td><td>A</td></tr>
+        <tr><td>Database Systems</td><td>79</td><td>B+</td></tr>
+        <tr><td>Data Structures</td><td>91</td><td>A+</td></tr>
+      </table>
+    </section>
+
+    <table width="100%" cellpadding="8">
+      <tr>
+        <td width="60%" valign="top">
+          <section id="leave">
+            <h2>Leave Request</h2>
+            <form>
+              <p>
+                <label for="type">Leave Type</label><br>
+                <select id="type" required>
+                  <option value="">-- Select --</option>
+                  <option>Medical</option>
+                  <option>Personal</option>
+                  <option>Event</option>
+                </select>
+              </p>
+
+              <p>
+                <label for="from">From</label><br>
+                <input type="date" id="from" required>
+              </p>
+
+              <p>
+                <label for="to">To</label><br>
+                <input type="date" id="to" required>
+              </p>
+
+              <p>
+                <label for="reason">Reason</label><br>
+                <textarea id="reason" rows="3" cols="30"
+                  placeholder="Enter the reason for your leave"
+                  required minlength="10"></textarea>
+              </p>
+
+              <button type="submit">Submit Request</button>
+              <button type="reset">Clear</button>
+            </form>
+          </section>
+        </td>
+
+        <td width="40%" valign="top">
+          <section style="background-color:#e8f4fd; border:1px solid #1f4e79;">
+            <h2>Leave Request Tips</h2>
+            <ul>
+              <li>Submit your request at least two days in advance.</li>
+              <li>Choose the correct leave type.</li>
+              <li>Include a clear reason for your request.</li>
+              <li>Contact your faculty advisor if you need help.</li>
+            </ul>
+          </section>
+        </td>
+      </tr>
+    </table>
+
+    <table width="100%" cellpadding="8">
+      <tr>
+        <td width="60%" valign="top">
+          <section id="feedback">
+            <h2>Feedback</h2>
+            <form>
+              <p>How easy was this portal to use?</p>
+
+              <label><input type="radio" name="rate" required> Easy</label><br>
+              <label><input type="radio" name="rate"> Okay</label><br>
+              <label><input type="radio" name="rate"> Difficult</label>
+
+              <p>
+                <textarea rows="3" cols="35" placeholder="Any suggestions?"></textarea>
+              </p>
+
+              <button type="submit">Send Feedback</button>
+            </form>
+          </section>
+        </td>
+
+        <td width="40%" valign="top">
+          <section style="background-color:#e8f4fd; border:1px solid #1f4e79;">
+            <h2>Help &amp; Support</h2>
+            <p>Having trouble with the portal?</p>
+            <p><b>Email:</b> support@example.com</p>
+            <p><b>Office hours:</b> Monday to Friday, 9 AM–5 PM</p>
+            <p>Your feedback helps us improve student services.</p>
+          </section>
+        </td>
+      </tr>
+    </table>
+  </main>
+
+  <footer style="background-color:#1f4e79; color:white; text-align:center; padding:10px;">
+    <p>
+      Need help? Email
+      <a href="mailto:support@example.com" style="color:white;">support@example.com</a>
+    </p>
+    <button type="button">Logout</button>
+    <p><small>&copy; Chitkara University</small></p>
+  </footer>
+
+</body>
+</html>
