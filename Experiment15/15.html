@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- VIEWPORT META TAG: makes phones use their real screen width so media queries work -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Chronicle | Responsive News Portal</title>
+  <style>
+    html { font-size: 100%; }
+    body { margin: 0; font-family: Verdana, sans-serif; font-size: 1rem; line-height: 1.6em; color: #222; background: #f1f3f6; }
+    /* VIEWPORT UNITS: vh = 1% of screen height, vw = 1% of screen width, vmin = 1% of the smaller side */
+    header { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 25vh; padding: 1rem; background: #0b3d91; color: #fff; text-align: center; }
+    header h1 { margin: 0; font-size: 9vw; }
+    header p { margin: 0.3em 0 0; font-size: 3.5vw; }
+    .logo { width: 12vmin; height: 12vmin; margin-bottom: 0.5rem; border-radius: 50%; background: #ffd23f; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; padding: 0.8em; background: #082a63; }
+    nav a { color: #fff; text-decoration: none; font-size: 0.9rem; }
+    /* PERCENTAGE WIDTH + max-width: the page fills 92% of small screens but stops growing at 1100px, then stays centred */
+    .layout { display: grid; grid-template-columns: 1fr; gap: 1.5rem; width: 92%; max-width: 1100px; margin: 1.5rem auto; }
+    .articles { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
+    article { background: #fff; border-radius: 0.6em; overflow: hidden; box-shadow: 0 1px 6px #c3c9d4; }
+    article .pic { height: 14vh; min-height: 90px; background: #5b8def; }
+    article:nth-child(2) .pic { background: #ef6b5b; }
+    article:nth-child(3) .pic { background: #3fb68b; }
+    article:nth-child(4) .pic { background: #f0a93f; }
+    article div.text { padding: 1em; }
+    article h2 { margin: 0 0 0.3em; font-size: 1.2rem; }
+    article p { margin: 0; font-size: 0.9em; }
+    aside { align-self: start; padding: 1.2em; background: #fff; border-radius: 0.6em; box-shadow: 0 1px 6px #c3c9d4; }
+    aside h3 { margin-top: 0; }
+    aside ol { padding-left: 1.2em; margin: 0; }
+    footer { padding: 1em; background: #222; color: #ddd; text-align: center; font-size: 0.85rem; }
+    /* BREAKPOINT LABEL: ::after text changes with each media query so you can see which layout is active */
+    footer .device::after { content: "Mobile layout (under 600px)"; font-weight: bold; color: #ffd23f; }
+    /* MEDIA QUERY 1 (TABLET, 600px and up): articles move to two columns and the header text stops scaling so wildly */
+    @media (min-width: 600px) {
+      header h1 { font-size: 3rem; }
+      header p { font-size: 1.1rem; }
+      .articles { grid-template-columns: 1fr 1fr; }
+      footer .device::after { content: "Tablet layout (600px - 991px)"; }
+    }
+    /* MEDIA QUERY 2 (DESKTOP, 992px and up): the sidebar sits beside the articles in a 3 : 1 layout */
+    @media (min-width: 992px) {
+      header { min-height: 30vh; }
+      header h1 { font-size: 4rem; }
+      .layout { grid-template-columns: 3fr 1fr; }
+      footer .device::after { content: "Desktop layout (992px and up)"; }
+    }
+    /* MEDIA QUERY 3 (LANDSCAPE PHONES): a short screen gets a shorter header so articles show sooner */
+    @media (max-height: 450px) and (orientation: landscape) { header { min-height: 15vh; } .logo { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"></div>
+    <h1>Daily Chronicle</h1>
+    <p style="margin-top: 40px;">News that fits every screen</p>
+  </header>
+  <nav><a href="#top">World</a><a href="#top">Business</a><a href="#top">Tech</a><a href="#top">Sports</a><a href="#top">Culture</a></nav>
+  <div class="layout">
+    <main class="articles">
+      <article><div class="pic"></div><div class="text"><h2>City Opens New Metro Line</h2><p>Thousands of commuters took the first rides today as the long-awaited line began service.</p></div></article>
+      <article><div class="pic"></div><div class="text"><h2>Markets Rally on Strong Earnings</h2><p>Technology stocks led gains after several companies beat expectations.</p></div></article>
+      <article><div class="pic"></div><div class="text"><h2>Students Build Solar Rover</h2><p>A university team unveiled a low-cost rover designed for school science fairs.</p></div></article>
+      <article><div class="pic"></div><div class="text"><h2>Local Team Wins Championship</h2><p>A last-minute goal sealed the title and sparked celebrations across town.</p></div></article>
+    </main>
+    <aside>
+      <h3>Trending Now</h3>
+      <ol><li>Metro line opens</li><li>Market rally</li><li>Solar rover</li><li>Championship win</li><li>Weekend weather</li></ol>
+    </aside>
+  </div>
+  <footer>&copy; 2026 Daily Chronicle &bull; Current view: <span class="device"></span></footer>
+</body>
+</html>
