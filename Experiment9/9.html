@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student portal for Chitkara University">
+  <title>Student Portal | Chitkara University</title>
+</head>
+<body style="max-width:850px; margin:auto; padding:16px; font-family:Arial,sans-serif; line-height:1.5; color:#222;">
+  <a href="#main" style="position:absolute; left:-999px;">Skip to main content</a>
+
+  <header style="background:#1f4e79; color:white; padding:12px;">
+    <h1>Chitkara University Student Portal</h1>
+    <p>Welcome back, Tanish. Roll number: 2610990785.</p>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="dashboard">
+      <h2 id="dashboard">Dashboard</h2>
+      <table width="100%" border="1" cellpadding="8">
+        <caption>Your student overview</caption>
+        <tr><th scope="col">Attendance</th><th scope="col">CGPA</th><th scope="col">Pending Fees</th></tr>
+        <tr><td>86%</td><td>8.2</td><td>Rs. 0</td></tr>
+      </table>
+      <p><button type="button">View Timetable</button> <button type="button">Download ID Card</button></p>
+    </section>
+
+    <section aria-labelledby="notices">
+      <h2 id="notices">Notices</h2>
+      <ul>
+        <li><strong>Exam:</strong> Mid-semester exams begin on 3 November 2026.</li>
+        <li><strong>Library:</strong> Return books by 30 October.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="results">
+      <h2 id="results">Latest Results</h2>
+      <table width="100%" border="1" cellpadding="6">
+        <caption>Your latest subject results</caption>
+        <tr><th scope="col">Subject</th><th scope="col">Marks</th><th scope="col">Grade</th></tr>
+        <tr><td>Web Technologies</td><td>88</td><td>A</td></tr>
+        <tr><td>Database Systems</td><td>79</td><td>B+</td></tr>
+        <tr><td>Data Structures</td><td>91</td><td>A+</td></tr>
+      </table>
+    </section>
+
+    <div style="display:flex; gap:16px; flex-wrap:wrap;">
+      <section aria-labelledby="leave" style="flex:3; min-width:280px; border:1px solid #ccc; padding:12px;">
+        <h2 id="leave">Leave Request</h2>
+        <form>
+          <label for="type">Leave type:</label><br>
+          <select id="type" name="type" required>
+            <option value="">Select a type</option><option>Medical</option><option>Personal</option><option>Event</option>
+          </select><br>
+          <label for="from">First day:</label><br><input type="date" id="from" name="from" required><br>
+          <label for="to">Last day:</label><br><input type="date" id="to" name="to" required><br>
+          <label for="reason">Reason:</label><br>
+          <textarea id="reason" name="reason" rows="3" required minlength="10"></textarea><br>
+          <button type="submit">Submit Request</button> <button type="reset">Clear</button>
+        </form>
+      </section>
+
+      <aside aria-labelledby="tips" style="flex:2; min-width:200px; background:#e8f4fd; padding:12px;">
+        <h2 id="tips">Leave Request Tips</h2>
+        <ul>
+          <li>Submit at least two days in advance.</li>
+          <li>Choose the correct leave type.</li>
+          <li>Explain your reason clearly.</li>
+          <li>Ask your faculty advisor if you need help.</li>
+        </ul>
+      </aside>
+    </div>
+
+    <div style="display:flex; gap:16px; flex-wrap:wrap;">
+      <section aria-labelledby="feedback" style="flex:3; min-width:280px; border:1px solid #ccc; padding:12px;">
+        <h2 id="feedback">Feedback</h2>
+        <form>
+          <fieldset>
+            <legend>How easy was this portal to use?</legend>
+            <label><input type="radio" name="rating" value="easy" required> Easy</label><br>
+            <label><input type="radio" name="rating" value="okay"> Okay</label><br>
+            <label><input type="radio" name="rating" value="difficult"> Difficult</label>
+          </fieldset>
+          <label for="suggestions">Suggestions (optional):</label><br>
+          <textarea id="suggestions" name="suggestions" rows="3"></textarea><br>
+          <button type="submit">Send Feedback</button>
+        </form>
+      </section>
+
+      <aside aria-labelledby="support" style="flex:2; min-width:200px; background:#e8f4fd; padding:12px;">
+        <h2 id="support">Help and Support</h2>
+        <p>Need help with the portal?</p>
+        <p>Email: <a href="mailto:support@example.com">support@example.com</a></p>
+        <p>Office hours: Monday–Friday, 9 AM–5 PM.</p>
+        <p>Your feedback helps improve student services.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer style="margin-top:16px; background:#1f4e79; color:white; text-align:center; padding:10px;">
+    <p>&copy; Chitkara University</p>
+    <button type="button">Logout</button>
+  </footer>
+</body>
+</html>
