@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile | CSS Selectors</title>
+  <style>
+    /* INHERITANCE: font, colour and line-height set once on body flow down to all children; max-width + auto margins keep the page narrow and centred (portrait) */
+    body { font-family: Verdana, sans-serif; color: #333; line-height: 1.6; background: #f4f7fb; margin: 0 auto; max-width: 600px; box-shadow: 0 0 12px #cbd5e1; }
+    /* ELEMENT SELECTORS: style every tag of that type */
+    header { background: #1e3a8a; color: white; text-align: center; padding: 20px; }
+    h2 { color: #1e3a8a; border-bottom: 2px solid #1e3a8a; }
+    main { padding: 15px; }
+    /* ID SELECTOR: targets exactly one element (#id) */
+    #student-name { font-size: 36px; margin: 0; }
+    /* CLASS SELECTOR: reusable on many elements (.class) */
+    .card { background: white; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 20px; margin-bottom: 15px; }
+    .highlight { background: #fef08a; padding: 0 4px; }
+    /* GROUP SELECTOR: one rule for several elements, separated by commas */
+    h3, h4 { color: #0f766e; margin-bottom: 4px; }
+    /* DESCENDANT SELECTOR: any p anywhere inside .card */
+    .card p { margin: 6px 0; }
+    /* CHILD SELECTOR: only li that are direct children of ul */
+    ul > li { list-style: square; }
+    /* ADJACENT SIBLING SELECTOR: the first p right after an h3 */
+    h3 + p { font-style: italic; }
+    /* ATTRIBUTE SELECTORS: match elements by their attributes */
+    a[target="_blank"] { color: #b91c1c; font-weight: bold; }
+    a[href^="mailto"] { color: #7c3aed; }
+    abbr[title] { text-decoration: underline dotted; }
+    /* SPECIFICITY: element (0,0,1) < class (0,1,0) < ID (1,0,0); the highest score wins */
+    .demo p { color: green; }
+    .demo p.by-class { color: blue; }
+    .demo p#by-id { color: red; }
+    .demo { text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="student-name">Tanish</h1>
+    <p>B.Tech Computer Science &bull; Roll No. 2610990785 <span class="highlight">CS-2026-042</span></p>
+  </header>
+  <main>
+    <section class="card">
+      <h2>About Me</h2>
+      <p>Hi! I am a <span class="highlight">curious</span> First-year student who loves <abbr title="Cascading Style Sheets">CSS</abbr> and clean design.</p>
+      <p>This paragraph inherits its font, colour and line height from the <code>body</code> rule.</p>
+    </section>
+    <section class="card">
+      <h2>Courses</h2>
+      <h3>This Semester</h3>
+      <p>Web Technologies, Data Structures and Databases.</p>
+      <ul>
+        <li>Web Technologies
+          <ul>
+            <li>HTML5</li>
+            <li>CSS3</li>
+          </ul>
+        </li>
+        <li>Data Structures</li>
+        <li>Databases</li>
+      </ul>
+      <h4>Favourite Subject</h4>
+      <p>Web Technologies, because I can see my work instantly.</p>
+    </section>
+    <section class="card">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:riya@example.com">riya@example.com</a></p>
+      <p>Resource: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">MDN CSS Guide</a></p>
+      <p>Internal link: <a href="#student-name">Back to top</a></p>
+    </section>
+    <section class="card demo">
+      <h2>Specificity Demo</h2>
+      <p>Element rule only: this text is green.</p>
+      <p class="by-class">Element + class rule: this text is blue.</p>
+      <p class="by-class" id="by-id">Element + class + ID rule: this text is red, because the ID wins.</p>
+    </section>
+  </main>
+</body>
+</html>
